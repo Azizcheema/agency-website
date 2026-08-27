@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nexbit | AI For Business</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Using Barlow Condensed as a fallback for SuisseIntlCond per specs -->
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --font-display: 'Barlow Condensed', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --color-canvas: #e5e5e5;
+            --color-card: #ffffff;
+            --color-dark: #000000;
+            --color-subtle: #444444;
+            --color-muted: #979797;
+        }
+
+        body {
+            background-color: var(--color-canvas);
+            color: var(--color-dark);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* -------------------------------------
+           Exact Animations from Design Specs
+        -------------------------------------- */
+        @keyframes float3d {
+            0% { transform: translateY(0px) rotate3d(1, 1, 0, 0deg); }
+            50% { transform: translateY(-20px) rotate3d(1, 1, 0, 2deg); }
+            100% { transform: translateY(0px) rotate3d(1, 1, 0, 0deg); }
+        }
+
+        @keyframes textReveal {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-float3d {
+            animation: float3d 5s ease-in-out infinite;
+        }
+
+        /* Staggered text reveal */
+        .reveal-line {
+            opacity: 0;
+            animation: textReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .reveal-line:nth-child(1) { animation-delay: 0.1s; }
+        .reveal-line:nth-child(2) { animation-delay: 0.2s; }
+        .reveal-line:nth-child(3) { animation-delay: 0.3s; }
+        .reveal-line:nth-child(4) { animation-delay: 0.4s; }
+
+        /* Nav link hover states */
+        .nav-link {
+            transition: color 0.2s ease;
+        }
+        .nav-link:hover {
+            color: var(--color-dark);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+<!-- 1. Header (Top Navigation) -->
+<header class="w-full flex justify-center h-[8rem]">
+    <div class="w-full max-w-[1200px] flex items-center justify-between px-6">
+        
+        <!-- Left Element (Logo Text) -->
+        <div class="font-display font-bold text-[28px] text-dark tracking-wide uppercase">
+            Nexbit
+        </div>
+        
+        <!-- Center Element (Nav Pill) -->
+        <nav class="hidden lg:flex bg-card rounded-[48px] px-8 py-3 items-center gap-6">
+            <a href="#" class="nav-link text-subtle text-[14px] font-medium">Our Story</a>
+            <a href="#" class="nav-link text-subtle text-[14px] font-medium flex items-center gap-1">
+                Services
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="translate-y-[1px]"><path d="m6 9 6 6 6-6"></path></svg>
+            </a>
+            <a href="#" class="nav-link text-subtle text-[14px] font-medium">Case Studies</a>
+            <a href="#" class="nav-link text-subtle text-[14px] font-medium">Blogs</a>
+            <a href="#" class="nav-link text-subtle text-[14px] font-medium">Careers</a>
+            <a href="#" class="nav-link text-subtle text-[14px] font-medium">Contact Us</a>
+        </nav>
+
+        <!-- Right Element (CTA Button) -->
+        <a href="#" class="bg-dark text-card rounded-[48px] px-6 py-2.5 font-sans font-bold tracking-wide text-[14px] hover:opacity-80 transition-opacity">
+            Let's Talk
+        </a>
+    </div>
+</header>
+
+<!-- 2. Hero Banner (CRITICAL SECTION) -->
+<main class="flex-grow flex justify-center w-full pt-[80px] lg:pt-[100px] pb-[80px] lg:pb-[160px]">
+    <!-- Container: Max-width 1200px, centered. Flexbox row, 50/50 split -->
+    <div class="w-full max-w-[1200px] px-6 flex flex-col lg:flex-row items-center justify-between relative gap-12">
+        
+        <!-- Left Column (Text) -->
+        <div class="w-full lg:w-[55%] flex flex-col relative z-10 lg:-mt-20">
+            <!-- Headline: Adjusted to professional sizes (90px/115px) for balanced brutalism -->
+            <h1 class="font-display font-bold uppercase text-[75px] md:text-[90px] xl:text-[115px] leading-[0.9] tracking-[-1.5px] text-dark m-0 p-0 whitespace-nowrap">
+                <span class="block reveal-line">BORN FROM</span>
+                <span class="block reveal-line">THE AI ERA.</span>
+                <span class="block reveal-line">NOT BOLTED</span>
+                <span class="block reveal-line">ONTO IT.</span>
+            </h1>
+            
+            <!-- 3 lines of small font -->
+            <p class="mt-8 text-[17px] text-subtle max-w-[480px] leading-[1.6] font-medium reveal-line" style="animation-delay: 0.5s;">
+                We deploy intelligent AI agents, modern digital platforms, and high-performance websites designed to scale agency operations and redefine your digital infrastructure.
+            </p>
+            
+            <!-- Rotating Service Pill -->
+            <div class="mt-8 reveal-line" style="animation-delay: 0.55s;">
+                <span id="rotating-pill" class="inline-block bg-[#d1ffca] text-dark font-sans font-bold uppercase tracking-wide text-[13px] px-5 py-2 rounded-[48px] transition-colors duration-500">
+                    <span id="rotating-text" class="transition-opacity duration-300">AI AGENTS</span>
+                </span>
+            </div>
+            
+            <!-- Hero CTA Link -->
+            <div class="mt-14 reveal-line" style="animation-delay: 0.7s;">
+                <a href="#" class="inline-flex items-center gap-2 text-dark font-sans font-bold text-[18px] hover:opacity-70 transition-opacity">
+                    Get Free Consultation
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="translate-y-[1px]"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Right Column (Animated 3D Render - HIGHEST PRIORITY) -->
+        <div class="w-full lg:w-[45%] flex justify-center lg:justify-end relative z-0 pointer-events-none mt-12 lg:-mt-40">
+            <!-- Increased size by 10% and lifted much higher -->
+            <div class="relative w-full max-w-[810px] flex justify-center lg:translate-x-12">
+                <!-- Smoky gray floor shadow -->
+                <div class="absolute bottom-[8%] left-1/2 -translate-x-1/2 w-[70%] h-[40px] bg-[#979797] opacity-60 blur-[25px] rounded-[100%] z-0"></div>
+                
+                <!-- Video scaled moderately -->
+                <video autoplay loop muted playsinline class="w-full object-contain relative z-10 scale-110 lg:scale-125 origin-center">
+                    <source src="https://a.storyblok.com/f/314917/x/1fc22db7b3/1721996743-hero-latest.webm" type="video/webm">
+                    <source src="https://a.storyblok.com/f/314917/x/be5fd4f10c/1721996743-hero-latest.mp4" type="video/mp4">
+                </video>
+            </div>
+        </div>
+        
+    </div>
+</main>
+
+<!-- 3. Our Story Section (Dark Theme) -->
+<section id="our-story" class="w-full bg-dark pt-[120px] pb-[160px] flex flex-col items-center justify-center relative z-10 border-t border-subtle/10">
+    
+    <!-- 1. Intro Block (Screenshot 1) -->
+    <div class="w-full max-w-[1200px] px-6 mx-auto mb-[160px]">
+        <div class="flex flex-col lg:flex-row gap-16 justify-between items-start">
+            
+            <!-- Left Side (Title & Text) -->
+            <div class="w-full lg:w-[60%] flex flex-col">
+                <div class="flex items-center gap-3 mb-10">
+                    <span class="bg-[#121212] border border-[#2a2a2a] text-card font-sans font-bold uppercase tracking-[2px] text-[10px] px-4 py-2 rounded-full flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#d1ffca] animate-pulse"></span> OUR STORY
+                    </span>
+                </div>
+                <h2 class="font-display font-bold text-[60px] md:text-[85px] leading-[1] tracking-[-2px] text-card mb-8">
+                    Scaling the<br>unscalable, daily.
+                </h2>
+                <p class="font-sans text-[18px] md:text-[20px] text-subtle leading-[1.6] max-w-[650px] mb-12 font-medium">
+                    Nexbit is a Lahore-based AI automation and growth agency built to replace fragmented vendors with one system that ships — performance marketing, CRM, AI chatbots, and automation, engineered as a single revenue engine for ambitious businesses.
+                </p>
+                <div class="flex items-center gap-8">
+                    <a href="#contact" class="inline-flex items-center justify-center bg-[#fff100] text-dark font-sans font-bold text-[16px] px-8 py-4 rounded-[48px] hover:opacity-80 transition-opacity w-max">
+                        Book a Strategy Call <svg class="ml-2 w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                    </a>
+                    <a href="#work" class="font-sans font-medium text-[16px] text-subtle hover:text-card transition-colors flex items-center gap-2">
+                        See what we ship <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 16.8V7.8H8"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side (At a Glance Card) -->
+            <div class="w-full lg:w-[35%]">
+                <div class="bg-[#121212] border border-[#2a2a2a] rounded-[16px] p-8 w-full shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+                    <div class="flex justify-between items-center border-b border-[#2a2a2a] pb-6 mb-6">
+                        <span class="font-sans font-bold text-[10px] tracking-[2px] text-subtle flex items-center gap-2 uppercase">
+                            <span class="w-6 h-[1px] bg-subtle"></span> NEXBIT // AT A GLANCE
+                        </span>
+                        <span class="font-sans font-bold text-[10px] tracking-[2px] text-[#d1ffca] flex items-center gap-2 uppercase">
+                            <span class="w-2 h-2 rounded-full bg-[#d1ffca] animate-pulse"></span> LIVE
+                        </span>
+                    </div>
+                    
+                    <div class="flex flex-col gap-6 font-sans font-bold text-[11px] tracking-[1.5px] uppercase">
+                        <div class="flex justify-between items-center text-subtle">
+                            <span>FOUNDED</span>
+                            <span class="text-card font-medium">2026</span>
+                        </div>
+                        <div class="flex justify-between items-center text-subtle border-t border-[#2a2a2a] pt-6">
+                            <span>TEAM</span>
+                            <span class="text-card font-medium">2</span>
+                        </div>
+                        <div class="flex justify-between items-center text-subtle border-t border-[#2a2a2a] pt-6">
+                            <span>HQ</span>
+                            <span class="text-card font-medium">LAHORE, PAKISTAN</span>
+                        </div>
+                        <div class="flex justify-between items-center text-subtle border-t border-[#2a2a2a] pt-6">
+                            <span>CLIENTS SHIPPED</span>
+                            <span class="text-card font-medium">75+</span>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="flex justify-between items-center text-subtle font-sans font-bold text-[10px] tracking-[2px] uppercase border-t border-[#2a2a2a] pt-6 mt-6 hover:text-[#fff100] transition-colors group">
+                        BOOK A 30-MIN AUDIT <span class="group-hover:translate-x-2 transition-transform duration-300">→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 2. Origin Block (Screenshot 2) -->
+    <div class="w-full max-w-[1200px] px-6 mx-auto mb-[160px]">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="w-12 h-[1px] bg-[#fff100] opacity-50"></span> 
+            <span class="font-sans font-bold text-[10px] tracking-[3px] text-[#fff100] uppercase">// 01. ORIGIN</span>
+        </div>
+        <h3 class="font-display font-bold text-[45px] md:text-[65px] text-card leading-[1] mb-16 tracking-tight">
+            Why Nexbit exists.
+        </h3>
+        
+        <div class="flex flex-col lg:flex-row gap-16 justify-between">
+            <!-- Graphic Left -->
+            <div class="w-full lg:w-[45%]">
+                <div class="bg-[#121212] border border-[#2a2a2a] rounded-[16px] p-10 pb-16 w-full flex flex-col h-full relative group hover:border-[#fff100]/30 transition-colors">
+                    <div class="flex justify-between items-center mb-10">
+                        <span class="font-sans font-bold text-[10px] tracking-[2px] text-subtle uppercase">NEXBIT · OS</span>
+                        <span class="bg-[#d1ffca]/10 border border-[#d1ffca]/30 text-[#d1ffca] px-3 py-1 rounded-full font-sans font-bold text-[9px] tracking-[1.5px] uppercase flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#d1ffca]"></span> INTEGRATED
+                        </span>
+                    </div>
+                    
+                    <h4 class="font-display font-bold text-[36px] text-card leading-[1] mb-12 group-hover:text-[#fff100] transition-colors">One team. One system.</h4>
+                    
+                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 mb-12">
+                        <div class="border border-[#2a2a2a] bg-dark rounded-[8px] aspect-square flex flex-col items-center justify-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#fff100]/50"></span>
+                            <span class="font-sans font-bold text-[9px] text-subtle tracking-[1px]">ADS</span>
+                        </div>
+                        <div class="border border-[#2a2a2a] bg-dark rounded-[8px] aspect-square flex flex-col items-center justify-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#fff100]/50"></span>
+                            <span class="font-sans font-bold text-[9px] text-subtle tracking-[1px]">DESIGN</span>
+                        </div>
+                        <div class="border border-[#2a2a2a] bg-dark rounded-[8px] aspect-square flex flex-col items-center justify-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#fff100]/50"></span>
+                            <span class="font-sans font-bold text-[9px] text-subtle tracking-[1px]">WEB</span>
+                        </div>
+                        <div class="border border-[#2a2a2a] bg-dark rounded-[8px] aspect-square flex flex-col items-center justify-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#fff100]/50"></span>
+                            <span class="font-sans font-bold text-[9px] text-subtle tracking-[1px]">SEO</span>
+                        </div>
+                        <div class="border border-[#2a2a2a] bg-dark rounded-[8px] aspect-square flex flex-col items-center justify-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#fff100]/50"></span>
+                            <span class="font-sans font-bold text-[9px] text-subtle tracking-[1px]">CRM</span>
+                        </div>
+                        <div class="border border-[#2a2a2a] bg-dark rounded-[8px] aspect-square flex flex-col items-center justify-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#fff100]/50"></span>
+                            <span class="font-sans font-bold text-[9px] text-subtle tracking-[1px]">AI</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-auto flex items-center justify-center border-t border-[#2a2a2a] pt-8 relative">
+                        <div class="absolute top-0 w-1/3 h-[1px] bg-gradient-to-r from-transparent via-[#d1ffca]/50 to-transparent"></div>
+                        <span class="font-sans font-bold text-[10px] tracking-[3px] text-subtle uppercase">1 ACCOUNTABILITY LINE</span>
+                    </div>
+                    
+                    <div class="absolute bottom-6 left-0 w-full flex justify-center">
+                        <span class="font-sans font-bold text-[10px] tracking-[3px] text-[#fff100] uppercase">SCALING THE UNSCALABLE · DAILY</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Text Right -->
+            <div class="w-full lg:w-[50%] flex flex-col gap-8">
+                <p class="font-sans text-[16px] md:text-[18px] text-card leading-[1.6] font-medium">
+                    It started with a pattern we kept seeing: fragmented marketing tools, zero automation in growth, and businesses quietly leaving money on the table every month. An agency for ads. A freelancer for design. Someone's cousin on the website. No CRM. No follow-up. Nothing connected.
+                </p>
+                <p class="font-sans text-[16px] md:text-[18px] text-[#c2c2c2] leading-[1.6]">
+                    The obvious answer wasn't another vendor in the stack — it was to build the partner that didn't exist yet. One team that owns performance marketing, CRM, AI chatbots, and automation as a single integrated system. Not five agencies pretending to coordinate. One accountability line, one revenue target, one operating cadence.
+                </p>
+                <p class="font-sans text-[16px] md:text-[18px] text-[#c2c2c2] leading-[1.6]">
+                    Nexbit is built AI-first from day zero. Automation isn't a module bolted on — it's the operating system the agency runs on. That conviction lets a small team do the output of a big one, and lets clients compound results instead of rebuilding every quarter. That's the promise: <strong class="text-card font-bold">scaling the unscalable, daily.</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. The Team Block (Screenshot 3) -->
+    <div class="w-full max-w-[1200px] px-6 mx-auto mb-[160px]">
+        <div class="flex items-center gap-4 mb-8">
+            <span class="w-12 h-[1px] bg-subtle opacity-30"></span> 
+            <span class="font-sans font-bold text-[10px] tracking-[3px] text-[#d1ffca] uppercase">// THE TEAM</span>
+        </div>
+        <h3 class="font-display font-bold text-[45px] md:text-[65px] leading-[1.1] mb-8 tracking-tight max-w-[800px] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle">
+            The humans behind the systems
+        </h3>
+        <p class="font-sans text-[18px] md:text-[20px] text-subtle leading-[1.6] max-w-[800px] mb-16 font-medium">
+            Small team, big throughput. Every member owns a craft end-to-end and ships directly to clients — no agency layers between you and the people doing the work.
+        </p>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Aziz Cheema -->
+            <div class="bg-[#121212] border border-[#2a2a2a] rounded-[16px] p-10 flex gap-8 hover:border-[#fff100]/30 transition-colors group">
+                <div class="shrink-0 w-20 h-20 rounded-full border border-subtle/20 flex items-center justify-center group-hover:border-[#fff100]/50 transition-colors shadow-[0_0_20px_rgba(255,241,0,0.05)]">
+                    <span class="font-sans font-bold text-[16px] text-[#fff100] tracking-[1px]">AC</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-sans font-bold text-[10px] tracking-[2px] text-subtle uppercase mb-3">LEADERSHIP</span>
+                    <h4 class="font-display font-bold text-[32px] text-card mb-2 leading-[1]">Aziz Cheema</h4>
+                    <span class="font-sans font-bold text-[14px] text-[#fff100] mb-6">Founder & CEO</span>
+                    <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                        Vision, strategy, sales, and the business engine behind Nexbit's scalable growth.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Ali Raja -->
+            <div class="bg-[#121212] border border-[#2a2a2a] rounded-[16px] p-10 flex gap-8 hover:border-[#d1ffca]/30 transition-colors group">
+                <div class="shrink-0 w-20 h-20 rounded-full border border-subtle/20 flex items-center justify-center group-hover:border-[#d1ffca]/50 transition-colors shadow-[0_0_20px_rgba(209,255,202,0.05)]">
+                    <span class="font-sans font-bold text-[16px] text-[#d1ffca] tracking-[1px]">AR</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-sans font-bold text-[10px] tracking-[2px] text-subtle uppercase mb-3">ENGINEERING</span>
+                    <h4 class="font-display font-bold text-[32px] text-card mb-2 leading-[1]">Ali Raja</h4>
+                    <span class="font-sans font-bold text-[14px] text-[#d1ffca] mb-6">Vibe Coder & AI Engineer</span>
+                    <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                        Building the custom AI agents, automated workflows, and setting the technical vibe under every Nexbit build.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. What we refuse to compromise on -->
+    <div class="w-full max-w-[1200px] px-6 mx-auto mb-32">
+        <h3 class="font-display font-bold text-[45px] md:text-[70px] leading-[1.05] max-w-[700px] mb-20 tracking-tight">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle">What we refuse to</span><br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#fff100] to-[#d1ffca]">compromise on.</span>
+        </h3>
+        
+        <div class="w-full grid grid-cols-1 md:grid-cols-3 border-l border-t border-subtle/20">
+            <!-- 01 -->
+            <div class="p-10 border-r border-b border-subtle/20 relative group hover:bg-card/5 transition-colors reveal-line" style="animation-delay: 0.1s;">
+                <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#fff100] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#fff100] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="font-sans font-bold text-[10px] text-subtle opacity-70 tracking-[2px] mb-8 group-hover:text-[#fff100] transition-colors">// 01</div>
+                <h4 class="font-display font-bold text-[28px] mb-4 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle group-hover:from-[#fff100] group-hover:to-[#d1ffca] transition-all duration-500">Zero Human Error</h4>
+                <p class="font-sans text-[15px] text-[#c2c2c2] leading-[1.6]">Instead of manual data entry, we build APIs that don't sleep, don't forget, and don't make typos. Complete precision at scale.</p>
+            </div>
+            <!-- 02 -->
+            <div class="p-10 border-r border-b border-subtle/20 relative group hover:bg-card/5 transition-colors reveal-line" style="animation-delay: 0.2s;">
+                <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#d1ffca] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#d1ffca] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="font-sans font-bold text-[10px] text-subtle opacity-70 tracking-[2px] mb-8 group-hover:text-[#d1ffca] transition-colors">// 02</div>
+                <h4 class="font-display font-bold text-[28px] mb-4 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle group-hover:from-[#d1ffca] group-hover:to-[#fff100] transition-all duration-500">24/7 Agent Uptime</h4>
+                <p class="font-sans text-[15px] text-[#c2c2c2] leading-[1.6]">Businesses stop at 5 PM, but AI doesn't. We deploy voice and chat agents that qualify leads and answer support tickets while you sleep.</p>
+            </div>
+            <!-- 03 -->
+            <div class="p-10 border-r border-b border-subtle/20 relative group hover:bg-card/5 transition-colors reveal-line" style="animation-delay: 0.3s;">
+                <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#fff100] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#fff100] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="font-sans font-bold text-[10px] text-subtle opacity-70 tracking-[2px] mb-8 group-hover:text-[#fff100] transition-colors">// 03</div>
+                <h4 class="font-display font-bold text-[28px] mb-4 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle group-hover:from-[#fff100] group-hover:to-[#d1ffca] transition-all duration-500">Radical Scalability</h4>
+                <p class="font-sans text-[15px] text-[#c2c2c2] leading-[1.6]">Adding 10x volume shouldn't require 10x headcount. Our n8n workflows process 10,000 tasks at the exact same blazing speed as 10.</p>
+            </div>
+            <!-- 04 -->
+            <div class="p-10 border-r border-b border-subtle/20 relative group hover:bg-card/5 transition-colors reveal-line" style="animation-delay: 0.4s;">
+                <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#d1ffca] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#d1ffca] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="font-sans font-bold text-[10px] text-subtle opacity-70 tracking-[2px] mb-8 group-hover:text-[#d1ffca] transition-colors">// 04</div>
+                <h4 class="font-display font-bold text-[28px] mb-4 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle group-hover:from-[#d1ffca] group-hover:to-[#fff100] transition-all duration-500">Seamless Tech Synergy</h4>
+                <p class="font-sans text-[15px] text-[#c2c2c2] leading-[1.6]">Fragmented apps cause friction. We wire your entire stack—from Meta Ads to HubSpot to Slack—so data flows instantly without bottlenecks.</p>
+            </div>
+            <!-- 05 -->
+            <div class="p-10 border-r border-b border-subtle/20 relative group hover:bg-card/5 transition-colors reveal-line" style="animation-delay: 0.5s;">
+                <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#fff100] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#fff100] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="font-sans font-bold text-[10px] text-subtle opacity-70 tracking-[2px] mb-8 group-hover:text-[#fff100] transition-colors">// 05</div>
+                <h4 class="font-display font-bold text-[28px] mb-4 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle group-hover:from-[#fff100] group-hover:to-[#d1ffca] transition-all duration-500">Dynamic Personalization</h4>
+                <p class="font-sans text-[15px] text-[#c2c2c2] leading-[1.6]">Batch-and-blast is dead. We use AI to craft dynamically personalized emails and WhatsApp messages for every single lead at scale.</p>
+            </div>
+            <!-- 06 -->
+            <div class="p-10 border-r border-b border-subtle/20 relative group hover:bg-card/5 transition-colors reveal-line" style="animation-delay: 0.6s;">
+                <div class="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#d1ffca] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#d1ffca] opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div class="font-sans font-bold text-[10px] text-subtle opacity-70 tracking-[2px] mb-8 group-hover:text-[#d1ffca] transition-colors">// 06</div>
+                <h4 class="font-display font-bold text-[28px] mb-4 leading-[1.1] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle group-hover:from-[#d1ffca] group-hover:to-[#fff100] transition-all duration-500">Absolute Data Sovereignty</h4>
+                <p class="font-sans text-[15px] text-[#c2c2c2] leading-[1.6]">Automation is useless without security. We ensure your lead data and internal knowledge bases operate on private, secure instances.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Force Multiplier -->
+    <div class="w-full max-w-[1200px] px-6 mx-auto">
+        <div class="flex items-center gap-4 mb-10">
+            <span class="w-12 h-[1px] bg-subtle opacity-30"></span> 
+            <span class="font-sans font-bold text-[10px] tracking-[3px] text-subtle uppercase">// 02. FORCE MULTIPLIER</span>
+        </div>
+        <h3 class="font-display font-bold text-[50px] md:text-[80px] leading-[1] max-w-[900px] mb-8 tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle">
+            Two humans. A hundred agents. One operating system.
+        </h3>
+        <p class="font-sans text-[18px] md:text-[20px] text-subtle leading-[1.6] max-w-[850px] mb-20 font-medium">
+            We built 100+ custom AI agents for ourselves. Every operator commands a squad of them — research, drafting, QA, reporting, follow-up, analytics. Humans bring strategy and taste. Agents handle the grind at machine speed. That's how two of us deliver like a hundred.
+        </p>
+
+        <!-- The Comparison Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full">
+            <!-- 2 Humans Card -->
+            <div class="lg:col-span-5 bg-[#121212] border border-[#2a2a2a] rounded-[24px] p-10 flex flex-col justify-between hover:border-[#fff100]/30 transition-colors group">
+                <div>
+                    <div class="flex justify-between items-center font-sans font-bold text-[10px] tracking-[2px] text-subtle mb-16 uppercase">
+                        <span class="text-[#fff100]">// HUMANS · 2</span>
+                        <span>LAHORE · PAKISTAN</span>
+                    </div>
+                    <!-- Human Avatars -->
+                    <div class="flex gap-4 mb-16">
+                        <div class="w-20 h-20 rounded-full border border-[#fff100]/20 flex items-center justify-center relative group-hover:border-[#fff100]/60 transition-colors shadow-[0_0_20px_rgba(255,241,0,0.05)] group-hover:shadow-[0_0_30px_rgba(255,241,0,0.15)]">
+                            <span class="font-sans font-bold text-[16px] text-card tracking-wider">AA</span>
+                        </div>
+                        <div class="w-20 h-20 rounded-full border border-[#fff100]/20 flex items-center justify-center relative group-hover:border-[#fff100]/60 transition-colors shadow-[0_0_20px_rgba(255,241,0,0.05)] group-hover:shadow-[0_0_30px_rgba(255,241,0,0.15)]">
+                            <span class="font-sans font-bold text-[16px] text-card tracking-wider">AB</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="font-sans text-[14px] text-subtle leading-[1.6]">
+                    Strategy, taste, accountability. Every operator runs 50+ agents in parallel across their client portfolio.
+                </p>
+            </div>
+
+            <!-- 100+ Agents Card -->
+            <div class="lg:col-span-7 bg-[#121212] border border-[#2a2a2a] rounded-[24px] p-10 flex flex-col justify-between hover:border-[#d1ffca]/30 transition-colors group relative overflow-hidden">
+                <div class="flex justify-between items-center font-sans font-bold text-[10px] tracking-[2px] text-subtle mb-10 uppercase relative z-10">
+                    <span class="text-[#d1ffca]">// AI AGENTS · 100+</span>
+                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#d1ffca] animate-pulse"></span> LIVE · 24/7</span>
+                </div>
+                
+                <!-- Agent Matrix Grid -->
+                <div class="grid grid-cols-10 gap-2 md:gap-3 mb-10 relative z-10">
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)]"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)]"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5 opacity-50"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)] opacity-70"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)] opacity-40"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5 opacity-40"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)]"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5 opacity-30"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)] opacity-80"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)]"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5 opacity-20"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)]"></div>
+                    
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5 opacity-50"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)] opacity-90"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)]"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)] opacity-30"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5 opacity-60"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-[#d1ffca]/40 bg-[#d1ffca]/5 shadow-[0_0_10px_rgba(209,255,202,0.1)]"></div>
+                    <div class="w-full aspect-square rounded-[6px] border border-subtle/10 bg-subtle/5"></div>
+                </div>
+
+                <!-- Agent Tags -->
+                <div class="flex flex-wrap gap-2.5 relative z-10">
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">RESEARCH</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">SEO AUDIT</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">KEYWORD SCOUT</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">CONTENT DRAFT</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">COPY POLISH</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">QA CHECKER</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">CLIENT EMAIL</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">REPORT BUILD</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">AD SCRIPT</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">CAPTION GEN</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">FUNNEL QA</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">ANALYTICS BOT</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">LEAD SCORER</span>
+                    <span class="font-sans text-[10px] font-bold tracking-[1.5px] uppercase border border-subtle/20 bg-dark px-3 py-1.5 rounded-[4px] text-subtle hover:border-[#d1ffca]/50 hover:text-card transition-colors cursor-default">FOLLOW-UP</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Block (Want this team in your corner?) -->
+    <div class="w-full max-w-[1200px] px-6 mx-auto mt-32 mb-16 relative">
+        <!-- Subtle Glow Background -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#fff100]/5 rounded-full blur-[100px] pointer-events-none z-0"></div>
+        
+        <div class="relative z-10 flex flex-col lg:flex-row gap-16 lg:gap-0">
+            <!-- Left Side -->
+            <div class="w-full lg:w-[60%] lg:pr-20 flex flex-col items-start">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-subtle/20 bg-[#121212] font-sans font-bold text-[10px] tracking-[2px] uppercase text-subtle mb-10">
+                    <span class="w-2 h-2 rounded-full bg-[#fff100] animate-pulse"></span> NEXT STEP
+                </span>
+                
+                <h3 class="font-display font-bold text-[50px] md:text-[65px] leading-[1.1] tracking-tight mb-6 text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle">
+                    Want this team in your corner?
+                </h3>
+                
+                <p class="font-sans text-[18px] text-subtle leading-[1.6] max-w-[500px] mb-12 font-medium">
+                    One 30-minute call. We map the systems that compound growth for your business — automation, funnels, AI agents, or all three — and tell you honestly whether we're a fit.
+                </p>
+                
+                <a href="#contact" class="group relative inline-flex items-center justify-center bg-[#fff100] text-dark font-sans font-bold text-[18px] px-10 py-5 rounded-[48px] hover:opacity-90 transition-all mb-8 shadow-[0_0_40px_rgba(255,241,0,0.2)] hover:shadow-[0_0_60px_rgba(255,241,0,0.4)]">
+                    <span class="w-8 h-8 rounded-full bg-dark/10 flex items-center justify-center mr-4 group-hover:-rotate-45 transition-transform duration-300">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                    </span>
+                    Book a Strategy Call
+                </a>
+                
+                <div class="flex items-center gap-4 font-sans font-bold text-[10px] tracking-[2px] text-subtle uppercase mb-6 flex-wrap">
+                    <span>30 MIN</span> <span class="w-1 h-1 rounded-full bg-subtle/50"></span>
+                    <span>FREE AUDIT</span> <span class="w-1 h-1 rounded-full bg-subtle/50"></span>
+                    <span>NO DECK</span> <span class="w-1 h-1 rounded-full bg-subtle/50"></span>
+                    <span>NO OBLIGATION</span>
+                </div>
+                
+                <a href="#whatsapp" class="inline-flex items-center gap-2 font-sans font-medium text-[15px] text-subtle hover:text-[#d1ffca] transition-colors">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    Or send us a WhatsApp <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l9.2-9.2M17 16.8V7.8H8"/></svg>
+                </a>
+            </div>
+            
+            <!-- Right Side -->
+            <div class="w-full lg:w-[40%] lg:border-l lg:border-subtle/20 lg:pl-20 flex flex-col justify-center mt-12 lg:mt-0">
+                <span class="font-sans font-bold text-[10px] tracking-[3px] uppercase text-[#fff100] mb-12">
+                    // WHAT YOU WALK AWAY WITH
+                </span>
+                
+                <div class="flex flex-col gap-10 mb-12">
+                    <!-- Item 01 -->
+                    <div class="flex items-start gap-6 reveal-line" style="animation-delay: 0.1s;">
+                        <div class="shrink-0 w-8 h-8 rounded-full border border-[#d1ffca]/30 flex items-center justify-center text-[#d1ffca] bg-[#d1ffca]/5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <span class="font-sans font-bold text-[10px] tracking-[2px] text-subtle opacity-50">01</span>
+                            <span class="font-sans text-[16px] text-card font-medium leading-[1.4]">A map of every manual task worth automating</span>
+                        </div>
+                    </div>
+                    <!-- Item 02 -->
+                    <div class="flex items-start gap-6 reveal-line" style="animation-delay: 0.2s;">
+                        <div class="shrink-0 w-8 h-8 rounded-full border border-[#d1ffca]/30 flex items-center justify-center text-[#d1ffca] bg-[#d1ffca]/5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <span class="font-sans font-bold text-[10px] tracking-[2px] text-subtle opacity-50">02</span>
+                            <span class="font-sans text-[16px] text-card font-medium leading-[1.4]">Ballpark ROI on your top 3 automation opportunities</span>
+                        </div>
+                    </div>
+                    <!-- Item 03 -->
+                    <div class="flex items-start gap-6 reveal-line" style="animation-delay: 0.3s;">
+                        <div class="shrink-0 w-8 h-8 rounded-full border border-[#d1ffca]/30 flex items-center justify-center text-[#d1ffca] bg-[#d1ffca]/5">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <span class="font-sans font-bold text-[10px] tracking-[2px] text-subtle opacity-50">03</span>
+                            <span class="font-sans text-[16px] text-card font-medium leading-[1.4]">Honest read on whether we are a fit — or who is</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pt-8 border-t border-subtle/20 flex items-center gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#d1ffca] animate-pulse"></span>
+                    <span class="font-sans font-bold text-[9px] tracking-[2px] uppercase text-subtle">USUALLY RESPONDS WITHIN 24 HOURS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Services Grid -->
+<section class="w-full flex justify-center py-[80px]">
+    <div class="w-full max-w-[1200px] px-6">
+        <!-- Section Heading -->
+        <div class="mb-16 max-w-[800px]">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-[#d1ffca] text-dark font-sans font-bold uppercase tracking-[1px] text-[10px] px-3 py-1 rounded-[48px] border-[1.5px] border-dark">6 Pillars</span>
+                <span class="text-subtle font-sans font-bold uppercase tracking-[1px] text-[10px]">36 Specialist Capabilities</span>
+            </div>
+            <h2 class="font-display font-bold text-[56px] md:text-[72px] leading-[1] tracking-[-1.5px] text-dark mb-6">
+                Full-stack growth,<br>engineered <span class="text-subtle opacity-40">across six pillars.</span>
+            </h2>
+            <p class="font-sans text-[17px] text-subtle leading-[1.6] max-w-[640px] font-medium">
+                SEO, digital marketing, AI automation, design, web development, and GoHighLevel implementation — every pillar runs on the Neogen Automation Stack. Pick a discipline or combine all six.
+            </p>
+        </div>
+        
+        <!-- Grid System: 2 columns mostly, to match complex cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="services-grid">
+            
+            <!-- Card 1 -->
+            <div class="scroll-card group opacity-0 translate-y-10 transition-all duration-700 ease-out bg-card rounded-[24px] p-8 flex flex-col shadow-none relative overflow-hidden border-2 border-transparent hover:border-dark hover:shadow-[6px_6px_0px_0px_rgba(15,15,15,1)] hover:-translate-y-1" style="transition-delay: 100ms;">
+                <!-- Massive Background Number -->
+                <div class="absolute -bottom-8 right-2 font-display font-bold text-[180px] leading-none text-mist-gray opacity-40 select-none z-0 transition-transform duration-500 group-hover:scale-105 group-hover:text-[#d1ffca]">01</div>
+                
+                <div class="relative z-10 flex-grow">
+                    <div class="flex items-center gap-2 mb-8">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#d1ffca] border border-dark"></span>
+                        <span class="font-sans font-bold uppercase tracking-widest text-[10px] text-subtle">Our Edge</span>
+                    </div>
+                    
+                    <h3 class="font-display font-bold text-[36px] text-dark leading-[1.1] mb-4">AI Automation</h3>
+                    <div class="relative w-full grid grid-cols-1 grid-rows-1 max-w-[400px]">
+                        <!-- Default View -->
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform group-hover:opacity-0 group-hover:-translate-y-4">
+                            <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                                Pakistan's pioneers in AI marketing automation. Voice agents, WhatsApp, chatbots, CRM automation, n8n workflows, and AI strategy — 100+ agents deployed.
+                            </p>
+                        </div>
+                        <!-- Hover View (Feature List) -->
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
+                            <ul class="font-sans text-[12px] text-dark font-bold flex flex-col gap-2.5 tracking-wide uppercase">
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> AI Voice Agents</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> WhatsApp Automation</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> AI Website Chatbots</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> CRM Integrations</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> n8n Workflows</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-16 flex flex-wrap items-center gap-2 pr-12">
+                    <span class="text-dark font-sans font-bold text-[10px] uppercase tracking-wide px-3 py-1.5 rounded-full border border-dark bg-[#fff100]">6 Services</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Neogen Automation Stack</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">n8n</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Claude · GPT · Gemini</span>
+                </div>
+                
+                <!-- Hover Arrow -->
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border-2 border-dark flex items-center justify-center opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-dark group-hover:text-card z-10">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </div>
+            </div>
+            
+            <!-- Card 2 -->
+            <div class="scroll-card group opacity-0 translate-y-10 transition-all duration-700 ease-out bg-card rounded-[24px] p-8 flex flex-col shadow-none relative overflow-hidden border-2 border-transparent hover:border-dark hover:shadow-[6px_6px_0px_0px_rgba(15,15,15,1)] hover:-translate-y-1" style="transition-delay: 200ms;">
+                <div class="absolute -bottom-8 right-2 font-display font-bold text-[180px] leading-none text-mist-gray opacity-40 select-none z-0 transition-transform duration-500 group-hover:scale-105 group-hover:text-[#fff100]">02</div>
+                
+                <div class="relative z-10 flex-grow">
+                    <div class="flex items-center gap-2 mb-8">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#fff100] border border-dark"></span>
+                        <span class="font-sans font-bold uppercase tracking-widest text-[10px] text-subtle">Creative</span>
+                    </div>
+                    
+                    <h3 class="font-display font-bold text-[36px] text-dark leading-[1.1] mb-4">Design & Creatives</h3>
+                    <div class="relative w-full grid grid-cols-1 grid-rows-1 max-w-[400px]">
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform group-hover:opacity-0 group-hover:-translate-y-4">
+                            <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                                Branding, graphic design, motion, AI video, packaging — premium identity systems shipped at agency speed.
+                            </p>
+                        </div>
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
+                            <ul class="font-sans text-[12px] text-dark font-bold flex flex-col gap-2.5 tracking-wide uppercase">
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Branding & Identity</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Graphic Design</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Motion Graphics</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> AI Video Creation</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Packaging Design</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-16 flex flex-wrap items-center gap-2 pr-12">
+                    <span class="text-dark font-sans font-bold text-[10px] uppercase tracking-wide px-3 py-1.5 rounded-full border border-dark bg-[#d1ffca]">5 Services</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">In-house AI pipeline</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Kling</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Veo</span>
+                </div>
+                
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border-2 border-dark flex items-center justify-center opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-dark group-hover:text-card z-10">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="scroll-card group opacity-0 translate-y-10 transition-all duration-700 ease-out bg-card rounded-[24px] p-8 flex flex-col shadow-none relative overflow-hidden border-2 border-transparent hover:border-dark hover:shadow-[6px_6px_0px_0px_rgba(15,15,15,1)] hover:-translate-y-1" style="transition-delay: 100ms;">
+                <div class="absolute -bottom-8 right-2 font-display font-bold text-[180px] leading-none text-mist-gray opacity-40 select-none z-0 transition-transform duration-500 group-hover:scale-105 group-hover:text-[#d1ffca]">03</div>
+                
+                <div class="relative z-10 flex-grow">
+                    <h3 class="font-display font-bold text-[36px] text-dark leading-[1.1] mb-4 mt-8">Web Development</h3>
+                    <div class="relative w-full grid grid-cols-1 grid-rows-1 max-w-[400px]">
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform group-hover:opacity-0 group-hover:-translate-y-4">
+                            <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                                Next.js, WordPress, e-commerce, landing pages, maintenance — performance-tuned builds with CRO baked in.
+                            </p>
+                        </div>
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
+                            <ul class="font-sans text-[12px] text-dark font-bold flex flex-col gap-2.5 tracking-wide uppercase">
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Custom Web Development</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> WordPress Websites</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> E-Commerce Websites</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Landing Pages</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Maintenance & Support</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-16 flex flex-wrap items-center gap-2 pr-12">
+                    <span class="text-dark font-sans font-bold text-[10px] uppercase tracking-wide px-3 py-1.5 rounded-full border border-dark bg-[#fff100]">5 Services</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Next.js</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Headless CMS</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Shopify</span>
+                </div>
+                
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border-2 border-dark flex items-center justify-center opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-dark group-hover:text-card z-10">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="scroll-card group opacity-0 translate-y-10 transition-all duration-700 ease-out bg-card rounded-[24px] p-8 flex flex-col shadow-none relative overflow-hidden border-2 border-transparent hover:border-dark hover:shadow-[6px_6px_0px_0px_rgba(15,15,15,1)] hover:-translate-y-1" style="transition-delay: 200ms;">
+                <div class="absolute -bottom-8 right-2 font-display font-bold text-[180px] leading-none text-mist-gray opacity-40 select-none z-0 transition-transform duration-500 group-hover:scale-105 group-hover:text-[#fff100]">04</div>
+                
+                <div class="relative z-10 flex-grow">
+                    <h3 class="font-display font-bold text-[36px] text-dark leading-[1.1] mb-4 mt-8">GoHighLevel Implementation</h3>
+                    <div class="relative w-full grid grid-cols-1 grid-rows-1 max-w-[400px]">
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform group-hover:opacity-0 group-hover:-translate-y-4">
+                            <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                                Setup, migrations, funnels, snapshots, integrations, and training — official GHL implementation partner with custom n8n + WhatsApp wiring.
+                            </p>
+                        </div>
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
+                            <ul class="font-sans text-[12px] text-dark font-bold flex flex-col gap-2.5 tracking-wide uppercase">
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> GHL Setup & Migration</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> GHL Funnel Building</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> GHL Snapshots & Templates</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> GHL Integrations</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Automation Workflows</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-16 flex flex-wrap items-center gap-2 pr-12">
+                    <span class="text-dark font-sans font-bold text-[10px] uppercase tracking-wide px-3 py-1.5 rounded-full border border-dark bg-[#d1ffca]">5 Services</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">GoHighLevel</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">n8n integrations</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">WhatsApp API</span>
+                </div>
+                
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border-2 border-dark flex items-center justify-center opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-dark group-hover:text-card z-10">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="scroll-card group opacity-0 translate-y-10 transition-all duration-700 ease-out bg-card rounded-[24px] p-8 flex flex-col shadow-none relative overflow-hidden border-2 border-transparent hover:border-dark hover:shadow-[6px_6px_0px_0px_rgba(15,15,15,1)] hover:-translate-y-1" style="transition-delay: 100ms;">
+                <div class="absolute -bottom-8 right-2 font-display font-bold text-[180px] leading-none text-mist-gray opacity-40 select-none z-0 transition-transform duration-500 group-hover:scale-105 group-hover:text-[#d1ffca]">05</div>
+                
+                <div class="relative z-10 flex-grow">
+                    <h3 class="font-display font-bold text-[36px] text-dark leading-[1.1] mb-4 mt-8">Search Engine Optimization</h3>
+                    <div class="relative w-full grid grid-cols-1 grid-rows-1 max-w-[400px]">
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform group-hover:opacity-0 group-hover:-translate-y-4">
+                            <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                                Technical SEO, programmatic SEO, on-page optimization, content scaling, and link building — dominate search rankings with AI-assisted pipelines.
+                            </p>
+                        </div>
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
+                            <ul class="font-sans text-[12px] text-dark font-bold flex flex-col gap-2.5 tracking-wide uppercase">
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> SEO Strategy & Roadmap</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> SEO Audit & Growth Plan</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Local SEO</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Technical SEO</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> AI Search Optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-16 flex flex-wrap items-center gap-2 pr-12">
+                    <span class="text-dark font-sans font-bold text-[10px] uppercase tracking-wide px-3 py-1.5 rounded-full border border-dark bg-[#fff100]">4 Services</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Technical SEO</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Programmatic</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Content Scaling</span>
+                </div>
+                
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border-2 border-dark flex items-center justify-center opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-dark group-hover:text-card z-10">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="scroll-card group opacity-0 translate-y-10 transition-all duration-700 ease-out bg-card rounded-[24px] p-8 flex flex-col shadow-none relative overflow-hidden border-2 border-transparent hover:border-dark hover:shadow-[6px_6px_0px_0px_rgba(15,15,15,1)] hover:-translate-y-1" style="transition-delay: 200ms;">
+                <div class="absolute -bottom-8 right-2 font-display font-bold text-[180px] leading-none text-mist-gray opacity-40 select-none z-0 transition-transform duration-500 group-hover:scale-105 group-hover:text-[#fff100]">06</div>
+                
+                <div class="relative z-10 flex-grow">
+                    <h3 class="font-display font-bold text-[36px] text-dark leading-[1.1] mb-4 mt-8">Digital Marketing</h3>
+                    <div class="relative w-full grid grid-cols-1 grid-rows-1 max-w-[400px]">
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform group-hover:opacity-0 group-hover:-translate-y-4">
+                            <p class="font-sans text-[15px] text-subtle leading-[1.6]">
+                                Performance marketing, Meta ads, Google ads, email marketing, and conversion rate optimization — data-driven campaigns that scale efficiently.
+                            </p>
+                        </div>
+                        <div class="col-start-1 row-start-1 transition-all duration-500 transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto">
+                            <ul class="font-sans text-[12px] text-dark font-bold flex flex-col gap-2.5 tracking-wide uppercase">
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Performance Marketing</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Social Media Management</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Email Marketing</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Conversion Rate Optimization</li>
+                                <li class="flex items-center gap-3"><span class="w-6 h-[2px] bg-dark"></span> Marketing Funnels</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative z-10 mt-16 flex flex-wrap items-center gap-2 pr-12">
+                    <span class="text-dark font-sans font-bold text-[10px] uppercase tracking-wide px-3 py-1.5 rounded-full border border-dark bg-[#d1ffca]">5 Services</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Performance Ads</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">Meta & Google</span>
+                    <span class="text-subtle font-sans font-medium text-[11px] px-3 py-1.5 rounded-full bg-mist-gray border border-transparent">CRO</span>
+                </div>
+                
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border-2 border-dark flex items-center justify-center opacity-0 -translate-x-4 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0 group-hover:bg-dark group-hover:text-card z-10">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 4. Proof of Work (Case Studies) -->
+<section id="work" class="w-full bg-[#0a0a0a] pt-[140px] pb-[80px] flex flex-col items-center border-t border-[#2a2a2a] rounded-t-[48px] -mt-12 relative z-10 shadow-[0_-20px_40px_rgba(0,0,0,0.15)]">
+    <div class="w-full max-w-[1200px] px-6">
+        
+        <!-- Header -->
+        <div class="mb-20 flex flex-col items-start">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-[#d1ffca] text-dark font-sans font-bold uppercase tracking-[1px] text-[10px] px-3 py-1 rounded-[48px] border-[1.5px] border-transparent">Case Studies</span>
+                <span class="text-subtle font-sans font-bold uppercase tracking-[1px] text-[10px]">Real Systems. Real Revenue.</span>
+            </div>
+            <h2 class="font-display font-bold text-[60px] md:text-[85px] leading-[1] tracking-[-1.5px] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle">
+                Proof of Work.
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
+            <!-- Card 1 (Dental) -->
+            <div class="bg-[#121212] border border-[#2a2a2a] rounded-[24px] p-8 flex flex-col justify-between group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,241,0,0.1)] hover:border-[#fff100]/40 transition-all relative overflow-hidden scroll-card opacity-0 translate-y-10 duration-700">
+                <!-- Animated border lines -->
+                <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#fff100] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#fff100] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+                
+                <div>
+                    <div class="flex flex-wrap items-center gap-4 mb-8 font-sans font-bold text-[9px] tracking-[2px] uppercase text-[#fff100]">
+                        <span>HEALTHCARE</span>
+                        <span class="w-8 h-[1px] bg-[#fff100]/30 hidden sm:block"></span>
+                        <span class="opacity-80">~3.3 MONTHS (14 MAR - 22 JUN 2026)</span>
+                    </div>
+                    
+                    <h3 class="font-display font-bold text-[32px] text-card mb-6">Modern Dental & Skin Clinic</h3>
+                    
+                    <div class="mb-8">
+                        <span class="block font-display font-bold text-[80px] md:text-[90px] leading-[1] text-[#fff100] mb-2 tracking-tighter group-hover:scale-105 transition-transform origin-left">180</span>
+                        <span class="font-sans font-bold text-[12px] text-card opacity-80 tracking-wide">14 Mar – 22 Jun 2026</span>
+                    </div>
+                    
+                    <p class="font-sans text-[15px] text-subtle leading-[1.6] mb-10 max-w-[90%]">
+                        How a dental & skin clinic turned PKR 88K of Meta ad spend into 1,293 leads and 180 booked appointments in ~3 months. Real numbers, full funnel.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-12">
+                        <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">DIGITAL MARKETING</span>
+                        <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">AI AUTOMATION</span>
+                        <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">GOHIGHLEVEL</span>
+                    </div>
+                </div>
+                
+                <div class="pt-6 border-t border-subtle/20 flex justify-between items-center group/btn cursor-pointer">
+                    <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover/btn:text-[#fff100] transition-colors">READ THE FULL CASE STUDY</span>
+                    <svg class="w-4 h-4 text-card group-hover/btn:text-[#fff100] group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 2 (Faber Kerala) -->
+            <div class="bg-[#121212] border border-[#2a2a2a] rounded-[24px] p-8 flex flex-col justify-between group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(209,255,202,0.1)] hover:border-[#d1ffca]/40 transition-all relative overflow-hidden scroll-card opacity-0 translate-y-10 duration-700" style="transition-delay: 100ms;">
+                <!-- Animated border lines -->
+                <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#d1ffca] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#d1ffca] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+                
+                <div>
+                    <div class="flex flex-wrap items-center gap-4 mb-8 font-sans font-bold text-[9px] tracking-[2px] uppercase text-[#d1ffca]">
+                        <span>HOME APPLIANCES, PREMIUM KITCHENWARE</span>
+                        <span class="w-8 h-[1px] bg-[#d1ffca]/30 hidden sm:block"></span>
+                        <span class="opacity-80">SEPT 2025 → MAR 2026</span>
+                    </div>
+                    
+                    <h3 class="font-display font-bold text-[32px] text-card mb-6">Faber Kerala</h3>
+                    
+                    <div class="mb-8">
+                        <span class="block font-display font-bold text-[80px] md:text-[90px] leading-[1] text-[#d1ffca] mb-2 tracking-tighter group-hover:scale-105 transition-transform origin-left">41×</span>
+                        <span class="font-sans font-bold text-[12px] text-card opacity-80 tracking-wide">March 2026 festive window</span>
+                    </div>
+                    
+                    <p class="font-sans text-[15px] text-subtle leading-[1.6] mb-10 max-w-[90%]">
+                        Faber Kerala runs premium Faber Platinum Studios selling silent chimneys, built-in hobs, and high-end kitchen systems. Strong offline, zero digital. We built the digital sales engine from scratch across three phases — March 2026 festive peak delivered PKR 22L revenue at 41× ROAS.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-12">
+                        <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">DIGITAL MARKETING</span>
+                        <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">AI AUTOMATION</span>
+                        <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">DESIGN & CREATIVES</span>
+                    </div>
+                </div>
+                
+                <div class="pt-6 border-t border-subtle/20 flex justify-between items-center group/btn cursor-pointer">
+                    <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover/btn:text-[#d1ffca] transition-colors">READ THE FULL CASE STUDY</span>
+                    <svg class="w-4 h-4 text-card group-hover/btn:text-[#d1ffca] group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </div>
+
+            <!-- Card 3 (EME) - spans 2 cols -->
+            <div class="lg:col-span-2 bg-[#121212] border border-[#2a2a2a] rounded-[24px] p-8 flex flex-col justify-between group hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,241,0,0.1)] hover:border-[#fff100]/40 transition-all relative overflow-hidden scroll-card opacity-0 translate-y-10 duration-700" style="transition-delay: 200ms;">
+                <!-- Animated border lines -->
+                <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#fff100] to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
+                <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[#fff100] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+                
+                <div class="flex flex-col lg:flex-row lg:justify-between lg:gap-16">
+                    <div class="lg:w-1/2">
+                        <div class="flex flex-wrap items-center gap-4 mb-8 font-sans font-bold text-[9px] tracking-[2px] uppercase text-[#fff100]">
+                            <span>EDUCATION - SAP CERTIFICATION</span>
+                            <span class="w-8 h-[1px] bg-[#fff100]/30 hidden sm:block"></span>
+                            <span class="opacity-80">2023 → 2025</span>
+                        </div>
+                        
+                        <h3 class="font-display font-bold text-[32px] text-card mb-6">EME (Electromech Enterprises)</h3>
+                        
+                        <div class="mb-8">
+                            <span class="block font-display font-bold text-[80px] md:text-[90px] leading-[1] text-[#fff100] mb-2 tracking-tighter group-hover:scale-105 transition-transform origin-left">PKR 57L</span>
+                            <span class="font-sans font-bold text-[12px] text-card opacity-80 tracking-wide">Sustained across 24 months</span>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-1/2 flex flex-col justify-center">
+                        <p class="font-sans text-[15px] text-subtle leading-[1.6] mb-10 max-w-[90%]">
+                            EME sells premium SAP consultant-level programs (PKR 2L) alongside lower-tier end-user certs. We rebuilt the enrollment engine — precision Meta ads, AI lead qualification, and a webinar-first funnel. 237 leads closed on PKR 17.18L ad spend.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-12 lg:mb-0">
+                            <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">DIGITAL MARKETING</span>
+                            <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">AI AUTOMATION</span>
+                            <span class="border border-subtle/20 rounded-full px-4 py-1.5 font-sans font-bold text-[9px] uppercase tracking-[1.5px] text-subtle">GOHIGHLEVEL</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pt-6 mt-6 lg:mt-12 border-t border-subtle/20 flex justify-between items-center group/btn cursor-pointer">
+                    <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover/btn:text-[#fff100] transition-colors">READ THE FULL CASE STUDY</span>
+                    <svg class="w-4 h-4 text-card group-hover/btn:text-[#fff100] group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- 5. Insights / Blog -->
+<section id="insights" class="w-full bg-[#0a0a0a] pt-[140px] pb-[140px] flex flex-col items-center border-t border-[#2a2a2a] relative z-10">
+    <div class="w-full max-w-[1200px] px-6">
+        
+        <!-- Section Massive Header -->
+        <div class="mb-24 overflow-hidden flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#2a2a2a] pb-10">
+            <h2 class="font-display font-bold text-[60px] md:text-[120px] leading-[0.8] tracking-[-2px] text-card flex flex-col uppercase">
+                <div class="overflow-hidden pb-2"><div class="reveal-line" style="animation-delay: 0.1s;">THE NEXBIT</div></div>
+                <div class="overflow-hidden pb-2"><div class="reveal-line" style="animation-delay: 0.2s;"><span class="text-[#fff100] italic pr-4">PLAYBOOK.</span></div></div>
+            </h2>
+            <div class="text-left md:text-right">
+                <p class="font-sans text-[12px] uppercase tracking-[2px] font-bold text-subtle max-w-[200px] scroll-fade">
+                    Thoughts, frameworks, and deep dives.
+                </p>
+            </div>
+        </div>
+
+        <!-- Header -->
+        <div class="mb-20 flex flex-col items-start">
+            <div class="flex items-center gap-3 mb-6">
+                <span class="bg-[#f3f3f3] text-dark font-sans font-bold uppercase tracking-[1px] text-[10px] px-3 py-1 rounded-[48px] border-[1.5px] border-transparent">Insights</span>
+                <span class="text-subtle font-sans font-bold uppercase tracking-[1px] text-[10px]">Thoughts & Frameworks</span>
+            </div>
+            <h2 class="font-display font-bold text-[50px] md:text-[80px] leading-[1] tracking-[-1.5px] text-transparent bg-clip-text bg-gradient-to-r from-card to-subtle">
+                Latest Articles.
+            </h2>
+        </div>
+
+        <!-- Grid of 6 Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full">
+            
+            <!-- Card 1: Branding -->
+            <a href="#" class="group flex flex-col bg-[#0a0a0a] border border-[#2a2a2a] rounded-[16px] overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,241,0,0.05)] hover:border-[#fff100]/30 transition-all duration-500 relative scroll-card opacity-0 translate-y-10">
+                <div class="w-full aspect-[4/3] bg-[#121212] overflow-hidden relative border-b border-[#2a2a2a]">
+                    <img src="./assets/blog_branding_1785439080670.png" alt="Branding & Identity" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-30"></div>
+                </div>
+                <div class="p-8 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-5 font-sans font-bold text-[9px] uppercase tracking-[2px]">
+                        <span class="text-[#fff100]">BRANDING & IDENTITY</span>
+                        <span class="text-subtle opacity-70">9 MIN READ</span>
+                    </div>
+                    <h3 class="font-display font-bold text-[26px] md:text-[30px] leading-[1.2] text-card mb-4 group-hover:text-[#fff100] transition-colors tracking-tight">
+                        What a Branding Agency Actually Delivers (And Why Identity Work Collapses at Month 3)
+                    </h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6] mb-8 line-clamp-3">
+                        Most rebrands do not fail at the logo. They fail three months later, when nobody can reproduce the system. Here is what a real brand system contains.
+                    </p>
+                    <div class="mt-auto pt-6 border-t border-subtle/20 flex items-center justify-between font-sans font-bold text-[10px] uppercase tracking-[2px]">
+                        <span class="text-subtle opacity-70">22 JUL 2026</span>
+                        <span class="text-card flex items-center gap-2 group-hover:text-[#fff100] transition-colors">
+                            READ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#fff100] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+            </a>
+
+            <!-- Card 2: WordPress Maintenance -->
+            <a href="#" class="group flex flex-col bg-[#0a0a0a] border border-[#2a2a2a] rounded-[16px] overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(209,255,202,0.05)] hover:border-[#d1ffca]/30 transition-all duration-500 relative scroll-card opacity-0 translate-y-10" style="transition-delay: 100ms;">
+                <div class="w-full aspect-[4/3] bg-[#121212] overflow-hidden relative border-b border-[#2a2a2a]">
+                    <img src="./assets/blog_wordpress_1785439028977.png" alt="WordPress Maintenance" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-30"></div>
+                </div>
+                <div class="p-8 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-5 font-sans font-bold text-[9px] uppercase tracking-[2px]">
+                        <span class="text-[#d1ffca]">WEBSITE MAINTENANCE & SUPPORT</span>
+                        <span class="text-subtle opacity-70">8 MIN READ</span>
+                    </div>
+                    <h3 class="font-display font-bold text-[26px] md:text-[30px] leading-[1.2] text-card mb-4 group-hover:text-[#d1ffca] transition-colors tracking-tight">
+                        WordPress Maintenance Plans: What Separates a $500/mo From a $5,000/mo Retainer
+                    </h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6] mb-8 line-clamp-3">
+                        The price gap between maintenance retainers is process, not margin. Patch cadence, staging, rollback plans, backup drills and SLAs compared tier by tier.
+                    </p>
+                    <div class="mt-auto pt-6 border-t border-subtle/20 flex items-center justify-between font-sans font-bold text-[10px] uppercase tracking-[2px]">
+                        <span class="text-subtle opacity-70">21 JUL 2026</span>
+                        <span class="text-card flex items-center gap-2 group-hover:text-[#d1ffca] transition-colors">
+                            READ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#d1ffca] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+            </a>
+
+            <!-- Card 3: Landing Pages -->
+            <a href="#" class="group flex flex-col bg-[#0a0a0a] border border-[#2a2a2a] rounded-[16px] overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,241,0,0.05)] hover:border-[#fff100]/30 transition-all duration-500 relative scroll-card opacity-0 translate-y-10" style="transition-delay: 200ms;">
+                <div class="w-full aspect-[4/3] bg-[#121212] overflow-hidden relative border-b border-[#2a2a2a]">
+                    <img src="./assets/blog_dev_1785439070169.png" alt="Landing Page Builder" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-30"></div>
+                </div>
+                <div class="p-8 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-5 font-sans font-bold text-[9px] uppercase tracking-[2px]">
+                        <span class="text-[#fff100]">LANDING PAGES</span>
+                        <span class="text-subtle opacity-70">8 MIN READ</span>
+                    </div>
+                    <h3 class="font-display font-bold text-[26px] md:text-[30px] leading-[1.2] text-card mb-4 group-hover:text-[#fff100] transition-colors tracking-tight">
+                        Landing Page Builder Comparison: Unbounce vs Webflow vs GHL vs Next.js
+                    </h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6] mb-8 line-clamp-3">
+                        Unbounce, Webflow, GoHighLevel or a coded Next.js page. Four scenarios, four different right answers, from an agency that ships on three of them every month.
+                    </p>
+                    <div class="mt-auto pt-6 border-t border-subtle/20 flex items-center justify-between font-sans font-bold text-[10px] uppercase tracking-[2px]">
+                        <span class="text-subtle opacity-70">15 JUL 2026</span>
+                        <span class="text-card flex items-center gap-2 group-hover:text-[#fff100] transition-colors">
+                            READ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#fff100] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+            </a>
+
+            <!-- Card 4: Web Maintenance -->
+            <a href="#" class="group flex flex-col bg-[#0a0a0a] border border-[#2a2a2a] rounded-[16px] overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(209,255,202,0.05)] hover:border-[#d1ffca]/30 transition-all duration-500 relative scroll-card opacity-0 translate-y-10">
+                <div class="w-full aspect-[4/3] bg-[#121212] overflow-hidden relative border-b border-[#2a2a2a]">
+                    <img src="./assets/blog_automation_1785439095302.png" alt="Automation & APIs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-30"></div>
+                </div>
+                <div class="p-8 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-5 font-sans font-bold text-[9px] uppercase tracking-[2px]">
+                        <span class="text-[#d1ffca]">API INTEGRATIONS</span>
+                        <span class="text-subtle opacity-70">7 MIN READ</span>
+                    </div>
+                    <h3 class="font-display font-bold text-[26px] md:text-[30px] leading-[1.2] text-card mb-4 group-hover:text-[#d1ffca] transition-colors tracking-tight">
+                        Website Maintenance Service: What's Actually in a Retainer
+                    </h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6] mb-8 line-clamp-3">
+                        A no-BS breakdown of what a website maintenance retainer actually covers in 2026, whether it's called web mastering, maintenance, or continuous improvement.
+                    </p>
+                    <div class="mt-auto pt-6 border-t border-subtle/20 flex items-center justify-between font-sans font-bold text-[10px] uppercase tracking-[2px]">
+                        <span class="text-subtle opacity-70">10 JUL 2026</span>
+                        <span class="text-card flex items-center gap-2 group-hover:text-[#d1ffca] transition-colors">
+                            READ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#d1ffca] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+            </a>
+
+            <!-- Card 5: Ecommerce -->
+            <a href="#" class="group flex flex-col bg-[#0a0a0a] border border-[#2a2a2a] rounded-[16px] overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(255,241,0,0.05)] hover:border-[#fff100]/30 transition-all duration-500 relative scroll-card opacity-0 translate-y-10" style="transition-delay: 100ms;">
+                <div class="w-full aspect-[4/3] bg-[#121212] overflow-hidden relative border-b border-[#2a2a2a]">
+                    <img src="./assets/blog_ecommerce_1785439047944.png" alt="E-Commerce Development" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-30"></div>
+                </div>
+                <div class="p-8 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-5 font-sans font-bold text-[9px] uppercase tracking-[2px]">
+                        <span class="text-[#fff100]">E-COMMERCE WEBSITES</span>
+                        <span class="text-subtle opacity-70">8 MIN READ</span>
+                    </div>
+                    <h3 class="font-display font-bold text-[26px] md:text-[30px] leading-[1.2] text-card mb-4 group-hover:text-[#fff100] transition-colors tracking-tight">
+                        E-commerce Website Development: Shopify vs WooCommerce vs Custom
+                    </h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6] mb-8 line-clamp-3">
+                        Shopify has won the platform war, but WooCommerce is still the choice for complex integrations. Here is the exact matrix we use to guide brands.
+                    </p>
+                    <div class="mt-auto pt-6 border-t border-subtle/20 flex items-center justify-between font-sans font-bold text-[10px] uppercase tracking-[2px]">
+                        <span class="text-subtle opacity-70">04 JUL 2026</span>
+                        <span class="text-card flex items-center gap-2 group-hover:text-[#fff100] transition-colors">
+                            READ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#fff100] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+            </a>
+
+            <!-- Card 6: SEO -->
+            <a href="#" class="group flex flex-col bg-[#0a0a0a] border border-[#2a2a2a] rounded-[16px] overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(209,255,202,0.05)] hover:border-[#d1ffca]/30 transition-all duration-500 relative scroll-card opacity-0 translate-y-10" style="transition-delay: 200ms;">
+                <div class="w-full aspect-[4/3] bg-[#121212] overflow-hidden relative border-b border-[#2a2a2a]">
+                    <img src="./assets/blog_seo_1785439037774.png" alt="SEO Strategy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] to-transparent opacity-30"></div>
+                </div>
+                <div class="p-8 flex flex-col flex-1">
+                    <div class="flex items-center justify-between mb-5 font-sans font-bold text-[9px] uppercase tracking-[2px]">
+                        <span class="text-[#d1ffca]">SEO STRATEGY & ROADMAP</span>
+                        <span class="text-subtle opacity-70">7 MIN READ</span>
+                    </div>
+                    <h3 class="font-display font-bold text-[26px] md:text-[30px] leading-[1.2] text-card mb-4 group-hover:text-[#d1ffca] transition-colors tracking-tight">
+                        The 90-Day SEO Growth Plan: What Moves in Month 1 vs Month 3
+                    </h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6] mb-8 line-clamp-3">
+                        What a 90-day SEO growth plan really delivers: crawling, canonicals, schema markup, and the foundational elements that actually move organic rank.
+                    </p>
+                    <div class="mt-auto pt-6 border-t border-subtle/20 flex items-center justify-between font-sans font-bold text-[10px] uppercase tracking-[2px]">
+                        <span class="text-subtle opacity-70">29 JUN 2026</span>
+                        <span class="text-card flex items-center gap-2 group-hover:text-[#d1ffca] transition-colors">
+                            READ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                        </span>
+                    </div>
+                </div>
+                <div class="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-[#d1ffca] to-transparent translate-x-full group-hover:-translate-x-full transition-transform duration-1000"></div>
+            </a>
+            
+        </div>
+        
+        <!-- View All Button -->
+        <div class="mt-20 flex justify-center w-full">
+            <a href="#" class="group relative inline-flex items-center justify-center bg-transparent border border-subtle/30 text-card font-sans font-bold text-[12px] uppercase tracking-[2px] px-10 py-5 overflow-hidden rounded-[48px] hover:border-[#fff100] transition-colors duration-500 scroll-card opacity-0 translate-y-10">
+                <span class="relative z-10 flex items-center gap-3">VIEW ALL 15 INSIGHTS <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg></span>
+                <div class="absolute inset-0 bg-[#fff100] translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-0"></div>
+                <span class="absolute inset-0 z-10 flex items-center justify-center gap-3 text-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 font-sans font-bold text-[12px] uppercase tracking-[2px]">
+                    VIEW ALL 15 INSIGHTS <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                </span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- 6. Careers -->
+<section id="careers" class="w-full bg-[#0a0a0a] pt-[140px] pb-[140px] flex flex-col items-center border-t border-[#2a2a2a] relative z-10">
+    <div class="w-full max-w-[1200px] px-6">
+        
+        <!-- Section Massive Header -->
+        <div class="mb-24 overflow-hidden flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#2a2a2a] pb-10">
+            <h2 class="font-display font-bold text-[60px] md:text-[120px] leading-[0.8] tracking-[-2px] text-card flex flex-col uppercase">
+                <div class="overflow-hidden pb-2"><div class="reveal-line" style="animation-delay: 0.1s;">CAREERS AT</div></div>
+                <div class="overflow-hidden pb-2"><div class="reveal-line" style="animation-delay: 0.2s;"><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#fff100] to-[#d1ffca] italic pr-4">NEXBIT.</span></div></div>
+            </h2>
+            <div class="text-left md:text-right">
+                <p class="font-sans text-[12px] uppercase tracking-[2px] font-bold text-subtle max-w-[200px] scroll-fade">
+                    Build the infrastructure of tomorrow, today.
+                </p>
+            </div>
+        </div>
+        <!-- BLOCK 1: Hero & Stats -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 mb-32">
+            <!-- Left Side -->
+            <div class="lg:col-span-7 flex flex-col items-start">
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-[#fff100] animate-pulse"></span>
+                    <span class="text-subtle font-sans font-bold uppercase tracking-[2px] text-[10px]">WE'RE HIRING ALWAYS</span>
+                </div>
+                <h2 class="font-display font-bold text-[50px] md:text-[80px] leading-[1] tracking-[-1.5px] text-card mb-8">
+                    Build systems,<br>not hustle.
+                </h2>
+                <p class="font-sans text-[16px] text-subtle leading-[1.6] max-w-[500px] mb-10">
+                    Nexbit hires exceptional people first and writes the job description second. Every role on this page is permanently open — we interview every month and the founder picks the best in the room, even when no seat is formally vacant. If you build with taste and own your craft, the door is open.
+                </p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="bg-[#fff100] text-dark font-sans font-bold uppercase tracking-[1px] text-[12px] px-8 py-4 rounded-[48px] hover:scale-105 transition-transform flex items-center gap-2">
+                        Send a general application <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                    <a href="#roles" class="text-subtle hover:text-card font-sans font-bold uppercase tracking-[1px] text-[10px] flex items-center gap-2 transition-colors">
+                        See open roles <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side: Stats Box -->
+            <div class="lg:col-span-5">
+                <div class="border border-[#2a2a2a] rounded-[16px] p-8 bg-gradient-to-b from-[#121212] to-[#0a0a0a]">
+                    <!-- Row 1 -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#2a2a2a] font-sans text-[10px] uppercase tracking-[2px] font-bold text-subtle">
+                        <span class="flex items-center gap-2"><span class="w-[12px] h-[1px] bg-[#2a2a2a]"></span> CAREERS</span>
+                        <span class="flex items-center gap-2 text-[#fff100]"><span class="w-1.5 h-1.5 rounded-full bg-[#fff100]"></span> LIVE</span>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#2a2a2a] font-sans text-[10px] uppercase tracking-[2px] font-bold text-subtle">
+                        <span>OPEN ROLES</span>
+                        <span class="text-card">6</span>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#2a2a2a] font-sans text-[10px] uppercase tracking-[2px] font-bold text-subtle">
+                        <span>TEAM</span>
+                        <span class="text-card">12</span>
+                    </div>
+                    <!-- Row 4 -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#2a2a2a] font-sans text-[10px] uppercase tracking-[2px] font-bold text-subtle">
+                        <span>HQ</span>
+                        <span class="text-card">LAHORE, PAKISTAN</span>
+                    </div>
+                    <!-- Row 5 -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#2a2a2a] font-sans text-[10px] uppercase tracking-[2px] font-bold text-subtle">
+                        <span>WORK MODE</span>
+                        <span class="text-card">HYBRID / IN-PERSON</span>
+                    </div>
+                    <!-- Row 6 -->
+                    <div class="flex justify-between items-center py-4 border-b border-[#2a2a2a] font-sans text-[10px] uppercase tracking-[2px] font-bold text-subtle">
+                        <span>INTERVIEW CADENCE</span>
+                        <span class="text-card">MONTHLY</span>
+                    </div>
+                    <!-- Row 7 -->
+                    <a href="#" class="flex justify-between items-center pt-6 pb-2 font-sans text-[10px] uppercase tracking-[2px] font-bold text-card hover:text-[#fff100] transition-colors group">
+                        <span>BOOK A 30-MIN AUDIT</span>
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCK 2: Why they stay (3 Cards) -->
+        <div class="mb-32">
+            <div class="flex items-center gap-2 mb-6">
+                <span class="w-8 h-[1px] bg-[#fff100]"></span>
+                <span class="text-[#fff100] font-sans font-bold uppercase tracking-[2px] text-[10px]">// 01. WHY US</span>
+            </div>
+            <h2 class="font-display font-bold text-[40px] md:text-[60px] leading-[1.1] tracking-[-1px] text-card mb-12 max-w-[800px]">
+                Why engineers, designers, and ops leads stay.
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="border border-[#2a2a2a] rounded-[16px] p-10 bg-[#121212] hover:-translate-y-2 hover:border-[#fff100]/30 transition-all duration-500 scroll-card opacity-0 translate-y-10">
+                    <span class="text-[#fff100] font-sans font-bold uppercase tracking-[2px] text-[10px] block mb-8">// 01</span>
+                    <h3 class="font-display font-bold text-[24px] text-card mb-4">Culture before skill</h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6]">
+                        We hire the human first. Skill we can level up in a quarter — integrity, curiosity, and ownership we can't teach. The room matters more than the résumé.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="border border-[#2a2a2a] rounded-[16px] p-10 bg-[#121212] hover:-translate-y-2 hover:border-[#fff100]/30 transition-all duration-500 scroll-card opacity-0 translate-y-10" style="transition-delay: 100ms;">
+                    <span class="text-[#fff100] font-sans font-bold uppercase tracking-[2px] text-[10px] block mb-8">// 02</span>
+                    <h3 class="font-display font-bold text-[24px] text-card mb-4">Systems over hustle</h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6]">
+                        We don't reward late nights. We reward engineers, designers, and operators who build the checklist that makes the late night unnecessary next sprint.
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="border border-[#2a2a2a] rounded-[16px] p-10 bg-[#121212] hover:-translate-y-2 hover:border-[#fff100]/30 transition-all duration-500 scroll-card opacity-0 translate-y-10" style="transition-delay: 200ms;">
+                    <span class="text-[#fff100] font-sans font-bold uppercase tracking-[2px] text-[10px] block mb-8">// 03</span>
+                    <h3 class="font-display font-bold text-[24px] text-card mb-4">Radical ownership</h3>
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6]">
+                        Every teammate owns a craft end-to-end and ships directly to the client — no agency layers, no hand-offs, no hiding behind a project manager.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCK 3: Open Roles -->
+        <div id="roles" class="w-full">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-16 gap-8">
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-2 mb-6">
+                        <span class="w-2 h-2 bg-[#fff100]"></span>
+                        <span class="text-[#fff100] font-sans font-bold uppercase tracking-[2px] text-[10px]">// OPEN ROLES · PERMANENT</span>
+                    </div>
+                    <h2 class="font-display font-bold text-[50px] md:text-[70px] leading-[1] tracking-[-1.5px] text-card">
+                        6 roles, always open.
+                    </h2>
+                </div>
+                <div class="max-w-[400px]">
+                    <p class="font-sans text-[14px] text-subtle leading-[1.6]">
+                        We interview every month and the founder picks the best in the room — even when no seat is formally vacant that week. Exceptional people always have a door here.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Roles List (Table style with our sweep hover) -->
+            <div class="flex flex-col border-t border-[#2a2a2a] w-full">
+                
+                <!-- Role 1 -->
+                <a href="#" class="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-[#2a2a2a] relative overflow-hidden scroll-card opacity-0 translate-y-10">
+                    <div class="absolute inset-0 bg-[#fff100] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] z-0"></div>
+                    
+                    <div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center px-6 transition-transform duration-500 group-hover:translate-x-4">
+                        <!-- Col 1: Title -->
+                        <div class="md:col-span-4 flex flex-col">
+                            <span class="text-[#fff100] group-hover:text-dark/70 transition-colors font-sans font-bold uppercase tracking-[2px] text-[9px] mb-2">// ENGINEERING</span>
+                            <h3 class="font-display font-bold text-[28px] text-card group-hover:text-dark transition-colors tracking-tight">AI Automation Engineer</h3>
+                        </div>
+                        <!-- Col 2: Meta -->
+                        <div class="md:col-span-4 flex flex-col gap-1 font-sans font-bold text-[10px] uppercase tracking-[2px] text-subtle group-hover:text-dark/80 transition-colors">
+                            <span>FULL-TIME · IN-PERSON</span>
+                            <span>LAHORE HQ</span>
+                            <span class="text-[#fff100] group-hover:text-dark">MARKET-BASED</span>
+                        </div>
+                        <!-- Col 3: Description & CTA -->
+                        <div class="md:col-span-4 flex items-center justify-between">
+                            <span class="font-sans text-[13px] text-subtle group-hover:text-dark transition-colors max-w-[200px]">Ship systems at AI velocity.</span>
+                            <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover:text-dark transition-colors flex items-center gap-2">
+                                APPLY <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Role 2 -->
+                <a href="#" class="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-[#2a2a2a] relative overflow-hidden scroll-card opacity-0 translate-y-10" style="transition-delay: 100ms;">
+                    <div class="absolute inset-0 bg-[#d1ffca] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] z-0"></div>
+                    
+                    <div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center px-6 transition-transform duration-500 group-hover:translate-x-4">
+                        <div class="md:col-span-4 flex flex-col">
+                            <span class="text-[#d1ffca] group-hover:text-dark/70 transition-colors font-sans font-bold uppercase tracking-[2px] text-[9px] mb-2">// ENGINEERING</span>
+                            <h3 class="font-display font-bold text-[28px] text-card group-hover:text-dark transition-colors tracking-tight">Full-Stack Web Dev</h3>
+                        </div>
+                        <div class="md:col-span-4 flex flex-col gap-1 font-sans font-bold text-[10px] uppercase tracking-[2px] text-subtle group-hover:text-dark/80 transition-colors">
+                            <span>FULL-TIME · REMOTE</span>
+                            <span>GLOBAL</span>
+                            <span class="text-[#d1ffca] group-hover:text-dark">MARKET-BASED</span>
+                        </div>
+                        <div class="md:col-span-4 flex items-center justify-between">
+                            <span class="font-sans text-[13px] text-subtle group-hover:text-dark transition-colors max-w-[200px]">Build Nexbit's client apps.</span>
+                            <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover:text-dark transition-colors flex items-center gap-2">
+                                APPLY <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Role 3 -->
+                <a href="#" class="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-[#2a2a2a] relative overflow-hidden scroll-card opacity-0 translate-y-10" style="transition-delay: 200ms;">
+                    <div class="absolute inset-0 bg-[#fff100] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] z-0"></div>
+                    
+                    <div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center px-6 transition-transform duration-500 group-hover:translate-x-4">
+                        <div class="md:col-span-4 flex flex-col">
+                            <span class="text-[#fff100] group-hover:text-dark/70 transition-colors font-sans font-bold uppercase tracking-[2px] text-[9px] mb-2">// GROWTH</span>
+                            <h3 class="font-display font-bold text-[28px] text-card group-hover:text-dark transition-colors tracking-tight">Meta Ads Specialist</h3>
+                        </div>
+                        <div class="md:col-span-4 flex flex-col gap-1 font-sans font-bold text-[10px] uppercase tracking-[2px] text-subtle group-hover:text-dark/80 transition-colors">
+                            <span>FULL-TIME · IN-PERSON</span>
+                            <span>LAHORE HQ</span>
+                            <span class="text-[#fff100] group-hover:text-dark">MARKET-BASED</span>
+                        </div>
+                        <div class="md:col-span-4 flex items-center justify-between">
+                            <span class="font-sans text-[13px] text-subtle group-hover:text-dark transition-colors max-w-[200px]">Scale ad spend profitably.</span>
+                            <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover:text-dark transition-colors flex items-center gap-2">
+                                APPLY <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Role 4 -->
+                <a href="#" class="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-[#2a2a2a] relative overflow-hidden scroll-card opacity-0 translate-y-10" style="transition-delay: 300ms;">
+                    <div class="absolute inset-0 bg-[#d1ffca] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] z-0"></div>
+                    
+                    <div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center px-6 transition-transform duration-500 group-hover:translate-x-4">
+                        <div class="md:col-span-4 flex flex-col">
+                            <span class="text-[#d1ffca] group-hover:text-dark/70 transition-colors font-sans font-bold uppercase tracking-[2px] text-[9px] mb-2">// GROWTH</span>
+                            <h3 class="font-display font-bold text-[28px] text-card group-hover:text-dark transition-colors tracking-tight">Technical SEO Lead</h3>
+                        </div>
+                        <div class="md:col-span-4 flex flex-col gap-1 font-sans font-bold text-[10px] uppercase tracking-[2px] text-subtle group-hover:text-dark/80 transition-colors">
+                            <span>FULL-TIME · REMOTE</span>
+                            <span>GLOBAL</span>
+                            <span class="text-[#d1ffca] group-hover:text-dark">MARKET-BASED</span>
+                        </div>
+                        <div class="md:col-span-4 flex items-center justify-between">
+                            <span class="font-sans text-[13px] text-subtle group-hover:text-dark transition-colors max-w-[200px]">Dominate organic search.</span>
+                            <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover:text-dark transition-colors flex items-center gap-2">
+                                APPLY <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+                <!-- Role 5 -->
+                <a href="#" class="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-[#2a2a2a] relative overflow-hidden scroll-card opacity-0 translate-y-10" style="transition-delay: 400ms;">
+                    <div class="absolute inset-0 bg-[#fff100] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] z-0"></div>
+                    
+                    <div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center px-6 transition-transform duration-500 group-hover:translate-x-4">
+                        <div class="md:col-span-4 flex flex-col">
+                            <span class="text-[#fff100] group-hover:text-dark/70 transition-colors font-sans font-bold uppercase tracking-[2px] text-[9px] mb-2">// DESIGN</span>
+                            <h3 class="font-display font-bold text-[28px] text-card group-hover:text-dark transition-colors tracking-tight">UI/UX Designer</h3>
+                        </div>
+                        <div class="md:col-span-4 flex flex-col gap-1 font-sans font-bold text-[10px] uppercase tracking-[2px] text-subtle group-hover:text-dark/80 transition-colors">
+                            <span>FULL-TIME · IN-PERSON</span>
+                            <span>LAHORE HQ</span>
+                            <span class="text-[#fff100] group-hover:text-dark">MARKET-BASED</span>
+                        </div>
+                        <div class="md:col-span-4 flex items-center justify-between">
+                            <span class="font-sans text-[13px] text-subtle group-hover:text-dark transition-colors max-w-[200px]">Design award-winning interfaces.</span>
+                            <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover:text-dark transition-colors flex items-center gap-2">
+                                APPLY <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Role 6 -->
+                <a href="#" class="group flex flex-col md:flex-row md:items-center justify-between py-8 border-b border-[#2a2a2a] relative overflow-hidden scroll-card opacity-0 translate-y-10" style="transition-delay: 500ms;">
+                    <div class="absolute inset-0 bg-[#d1ffca] translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] z-0"></div>
+                    
+                    <div class="relative z-10 w-full grid grid-cols-1 md:grid-cols-12 gap-6 items-center px-6 transition-transform duration-500 group-hover:translate-x-4">
+                        <div class="md:col-span-4 flex flex-col">
+                            <span class="text-[#d1ffca] group-hover:text-dark/70 transition-colors font-sans font-bold uppercase tracking-[2px] text-[9px] mb-2">// OPS</span>
+                            <h3 class="font-display font-bold text-[28px] text-card group-hover:text-dark transition-colors tracking-tight">Systems Architect</h3>
+                        </div>
+                        <div class="md:col-span-4 flex flex-col gap-1 font-sans font-bold text-[10px] uppercase tracking-[2px] text-subtle group-hover:text-dark/80 transition-colors">
+                            <span>FULL-TIME · REMOTE</span>
+                            <span>GLOBAL</span>
+                            <span class="text-[#d1ffca] group-hover:text-dark">MARKET-BASED</span>
+                        </div>
+                        <div class="md:col-span-4 flex items-center justify-between">
+                            <span class="font-sans text-[13px] text-subtle group-hover:text-dark transition-colors max-w-[200px]">Architect n8n & Zapier flows.</span>
+                            <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-card group-hover:text-dark transition-colors flex items-center gap-2">
+                                APPLY <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- 7. Contact & Footer -->
+<footer id="contact" class="w-full bg-[#121212] pt-[120px] pb-[80px] flex flex-col items-center text-card">
+    <div class="w-full max-w-[1200px] px-6">
+        
+        <!-- Top Row: Accepting Clients & Location -->
+        <div class="flex items-center justify-between font-sans text-[10px] md:text-[12px] font-bold uppercase tracking-[2px] text-subtle opacity-70 mb-12">
+            <div class="flex items-center gap-3">
+                <span class="w-2 h-2 bg-[#fff100] animate-pulse"></span>
+                ACCEPTING NEW PROJECTS · 2026
+            </div>
+            <div>LAHORE, PAKISTAN</div>
+        </div>
+
+        <!-- Huge CTA Headline -->
+        <div class="mb-24 overflow-hidden">
+            <h2 class="font-display font-bold uppercase text-[60px] md:text-[120px] leading-[0.85] tracking-[-2px] text-card">
+                <div class="overflow-hidden pb-2"><div class="reveal-line" style="animation-delay: 0.1s;">LET'S BUILD</div></div>
+                <div class="overflow-hidden pb-2"><div class="reveal-line" style="animation-delay: 0.2s;">THE <span class="text-[#d1ffca] italic">FUTURE.</span></div></div>
+            </h2>
+        </div>
+
+        <!-- Contact Grid (Simple Lahore Address) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-y border-[#2a2a2a] mb-16">
+            <!-- HQ / ADDRESS -->
+            <div class="p-8 border-b md:border-b-0 md:border-r border-[#2a2a2a] group hover:bg-[#fff100]/5 transition-colors duration-500">
+                <div class="flex items-center gap-3 font-sans text-[11px] font-bold uppercase tracking-[2px] text-subtle opacity-60 mb-8">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    ADDRESS
+                </div>
+                <p class="font-display text-[24px] text-card leading-[1.4] max-w-[250px] group-hover:text-[#fff100] transition-colors">
+                    Lahore, Pakistan
+                </p>
+                <span class="font-sans font-bold text-[10px] uppercase tracking-[2px] text-subtle mt-4 block">Headquarters</span>
+            </div>
+            
+            <!-- EMAIL -->
+            <a href="mailto:hello@nexbit.com" class="p-8 border-b md:border-b-0 md:border-r border-[#2a2a2a] group cursor-pointer hover:bg-[#d1ffca]/5 transition-colors duration-500 block relative">
+                <div class="flex items-center gap-3 font-sans text-[11px] font-bold uppercase tracking-[2px] text-subtle opacity-60 mb-8">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    EMAIL US
+                </div>
+                <p class="font-display text-[24px] text-card leading-[1.4] group-hover:text-[#d1ffca] transition-colors">
+                    hello@nexbit.com
+                </p>
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border border-subtle/30 flex items-center justify-center opacity-50 group-hover:opacity-100 group-hover:bg-[#d1ffca] group-hover:text-dark group-hover:border-[#d1ffca] transition-all duration-500">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </a>
+
+            <!-- CALL -->
+            <a href="#" class="p-8 group cursor-pointer hover:bg-[#fff100]/5 transition-colors duration-500 block relative">
+                <div class="flex items-center gap-3 font-sans text-[11px] font-bold uppercase tracking-[2px] text-subtle opacity-60 mb-8">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    CALL US
+                </div>
+                <p class="font-display text-[24px] text-card leading-[1.4] group-hover:text-[#fff100] transition-colors">
+                    +92 300 0000000
+                </p>
+                <div class="absolute bottom-8 right-8 w-12 h-12 rounded-full border border-subtle/30 flex items-center justify-center opacity-50 group-hover:opacity-100 group-hover:bg-[#fff100] group-hover:text-dark group-hover:border-[#fff100] transition-all duration-500">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+                </div>
+            </a>
+        </div>
+
+        <!-- Footer Links Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-16 font-sans">
+            <!-- Company -->
+            <div class="col-span-1 md:col-span-2">
+                <div class="text-[10px] font-bold uppercase tracking-[2px] text-subtle opacity-50 mb-10">COMPANY</div>
+                <div class="grid grid-cols-2 gap-y-6 gap-x-4">
+                    <a href="#" class="text-[14px] font-bold uppercase tracking-wide text-card hover:text-[#fff100] transition-colors">OUR STORY</a>
+                    <a href="#work" class="text-[14px] font-bold uppercase tracking-wide text-card hover:text-[#fff100] transition-colors">CASE STUDIES</a>
+                    <a href="#careers" class="text-[14px] font-bold uppercase tracking-wide text-card hover:text-[#fff100] transition-colors">CAREERS</a>
+                    <a href="#contact" class="text-[14px] font-bold uppercase tracking-wide text-card hover:text-[#fff100] transition-colors">CONTACT</a>
+                    <a href="#insights" class="text-[14px] font-bold uppercase tracking-wide text-card hover:text-[#fff100] transition-colors">BLOGS</a>
+                </div>
+            </div>
+
+            <!-- Legal -->
+            <div class="col-span-1">
+                <div class="text-[10px] font-bold uppercase tracking-[2px] text-subtle opacity-50 mb-10">LEGAL</div>
+                <div class="flex flex-col gap-6">
+                    <a href="#" class="text-[14px] font-bold uppercase tracking-wide text-card hover:text-[#d1ffca] transition-colors">PRIVACY POLICY</a>
+                    <a href="#" class="text-[14px] font-bold uppercase tracking-wide text-card hover:text-[#d1ffca] transition-colors">TERMS OF SERVICE</a>
+                </div>
+            </div>
+
+            <!-- Social -->
+            <div class="col-span-1">
+                <div class="text-[10px] font-bold uppercase tracking-[2px] text-subtle opacity-50 mb-10">SOCIAL</div>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="w-12 h-12 border border-subtle/30 flex items-center justify-center hover:bg-[#fff100] hover:text-dark hover:border-dark transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+                    <a href="#" class="w-12 h-12 border border-subtle/30 flex items-center justify-center hover:bg-[#d1ffca] hover:text-dark hover:border-dark transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+                    <a href="#" class="w-12 h-12 border border-subtle/30 flex items-center justify-center hover:bg-[#fff100] hover:text-dark hover:border-dark transition-colors"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</footer>
+
+<!-- Rotating Text Logic for the Pill -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const rotatingText = document.getElementById('rotating-text');
+        const rotatingPill = document.getElementById('rotating-pill');
+        const services = ["AI AGENTS", "AI AUTOMATION", "WEB DEVELOPMENT", "CUSTOM CHATBOTS"];
+        const colors = ["bg-[#d1ffca]", "bg-[#fff100]", "bg-[#f3f3f3]", "bg-[#d1ffca]"]; // Mint, Yellow, Mist, Mint
+        let index = 0;
+
+        setInterval(() => {
+            if(!rotatingText || !rotatingPill) return;
+            // Fade out
+            rotatingText.style.opacity = '0';
+            
+            setTimeout(() => {
+                index = (index + 1) % services.length;
+                rotatingText.textContent = services[index];
+                
+                // Swap Background Color
+                rotatingPill.className = `inline-block text-dark font-sans font-bold uppercase tracking-wide text-[13px] px-5 py-2 rounded-[48px] transition-colors duration-500 ${colors[index]}`;
+                
+                // Fade in
+                rotatingText.style.opacity = '1';
+            }, 300); // Wait for fade out to complete
+        }, 2500); // Rotate every 2.5 seconds
+    });
+</script>
+
+<!-- Staggered Scroll Reveal Script -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.scroll-card').forEach((card) => {
+            observer.observe(card);
+        });
+    });
+</script>
+</body>
+</html>
