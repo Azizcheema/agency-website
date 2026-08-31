@@ -1,0 +1,1524 @@
+<?php
+/**
+ * Template Name: Blog Hub
+ * Slug: blog
+ */
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ELEVIX DIGITAL | AI-Powered Marketing & Automation in Lahore, Pakistan</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "deep-obsidian": "#0A0A0A",
+              "kinetic-red": "#E8282B",
+              "stark-white": "#FDFDFD",
+              "surface-gray": "#141414",
+              "on-secondary-container": "#A3A3A3"
+            },
+            fontFamily: {
+              "display": ["'Plus Jakarta Sans'", "sans-serif"],
+              "mono": ["'Space Mono'", "monospace"],
+            }
+          },
+        },
+      }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #FDFDFD;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 12s linear infinite;
+        }
+
+        .fade-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav Glassmorphism */
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .tracking-ultra-tight {
+            letter-spacing: -0.04em;
+        }
+
+        /* Mouse tracking for Service Spotlight */
+        .service-card {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        /* === ELITE ANIMATIONS === */
+
+        /* SVG Line Draw for How We Work */
+        .process-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+
+        /* Character split animation */
+        .split-char {
+            display: inline-block;
+            overflow: hidden;
+        }
+        .char {
+            display: inline-block;
+            transform: translateY(110%);
+            opacity: 0;
+        }
+
+        /* Word reveal clip */
+        .word-reveal {
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        /* Glitch Effect for Banner */
+        @keyframes glitch1 {
+            0%, 100% { clip-path: inset(0 0 95% 0); transform: translate(-2px, 0); }
+            20% { clip-path: inset(10% 0 80% 0); transform: translate(2px, 0); }
+            40% { clip-path: inset(40% 0 50% 0); transform: translate(-1px, 0); }
+            60% { clip-path: inset(70% 0 20% 0); transform: translate(1px, 0); }
+            80% { clip-path: inset(90% 0 5% 0); transform: translate(-2px, 0); }
+        }
+        @keyframes glitch2 {
+            0%, 100% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); color: #E8282B; }
+            25% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 0); }
+            50% { clip-path: inset(80% 0 5% 0); transform: translate(1px, 0); color: #fff; }
+            75% { clip-path: inset(5% 0 85% 0); transform: translate(-1px, 0); }
+        }
+        .glitch-text {
+            position: relative;
+        }
+        /* pseudo-elements HIDDEN by default, only show briefly when JS adds .glitching */
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .glitch-text.glitching::before {
+            animation: glitch1 0.25s steps(1) infinite;
+            opacity: 0.5;
+            color: #E8282B;
+        }
+        .glitch-text.glitching::after {
+            animation: glitch2 0.25s steps(1) 0.04s infinite;
+            opacity: 0.4;
+        }
+
+        /* Counter number animation */
+        .counter-num {
+            display: inline-block;
+        }
+
+        /* Red underline reveal */
+        .red-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .red-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #E8282B;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 10px rgba(232, 40, 43, 0.6);
+        }
+        .red-underline.active::after { width: 100%; }
+
+        /* Process section overhaul */
+        .process-step-card {
+            border-left: 2px solid transparent;
+            transition: border-color 0.4s ease, background 0.4s ease;
+            position: relative;
+        }
+        .process-step-card.active-step {
+            border-left-color: #E8282B;
+            background: rgba(232, 40, 43, 0.04);
+        }
+        .process-step-card .step-num {
+            transition: all 0.4s ease;
+        }
+        .process-step-card.active-step .step-num {
+            color: #E8282B;
+            text-shadow: 0 0 20px rgba(232,40,43,0.5);
+        }
+
+        /* Magnetic button */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Number ticker */
+        @keyframes ticker-up {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* Section entrance line */
+        .section-line-enter {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .section-line-enter.visible { width: 100%; }
+        
+        /* 3D Logo Shine */
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+        
+        /* 6D Scanline effect */
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* 9D Grid Hyper Move */
+        @keyframes gridHyperMove {
+            0% { transform: rotateX(70deg) translateY(0) translateZ(-200px); }
+            100% { transform: rotateX(70deg) translateY(60px) translateZ(-200px); }
+        }
+
+        /* Floating Particles */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        /* ===== SERVICES MEGA MENU ===== */
+        @keyframes megaFadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        #services-trigger-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px; color: #A3A3A3; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 500; transition: color 0.2s; padding: 0; }
+        #services-trigger-btn:hover, #services-trigger-btn.active { color: #FDFDFD; }
+        .mega-chevron-icon { display: inline-block; transition: transform 0.3s ease; }
+        #services-trigger-btn.active .mega-chevron-icon { transform: rotate(180deg); }
+        .mega-col { padding: 28px 24px 32px; border-right: 1px solid rgba(255,255,255,0.06); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .mega-col:nth-child(3n) { border-right: none; }
+        .mega-col:nth-child(-n+3) { border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .mega-col:hover { background: rgba(6,6,6,0.95); transform: translateY(-4px); box-shadow: 0 0 40px rgba(232,40,43,0.15); }
+        .mega-col-num { font-family: 'Space Mono', monospace; font-size: 9px; color: rgba(232,40,43,0.65); font-weight: 700; letter-spacing: 0.15em; margin-bottom:  4px; }
+        .mega-col-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: #FDFDFD; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0  8px 0; padding-bottom:  8px; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.25s; }
+        .mega-col:hover .mega-col-title { color: #E8282B; }
+        .mega-col-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap:  6px; }
+        .mega-col-item { position: relative; display: inline-flex; align-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: #d1d5db; text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 500; cursor: pointer; transform: translateX(0); }
+        .mega-col-item:hover { color: #FDFDFD; transform: translateX(6px); }
+        .mega-col-item::before { content: ''; position: absolute; left: -14px; top: 50%; transform: translateY(-50%) scale(0); width: 5px; height: 5px; border-radius: 50%; background: #E8282B; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .mega-col-item:hover::before { opacity: 1; transform: translateY(-50%) scale(1); box-shadow: 0 0 8px rgba(232, 40, 43, 0.6); }
+        .mega-col-item:hover .mega-dash { background: #E8282B; }
+        .mega-dash { width: 16px; height: 1px; background: rgba(255,255,255,0.2); flex-shrink: 0; display: inline-block; transition: background 0.2s; }
+    </style>
+</head>
+<body class="font-display bg-deep-obsidian">
+
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 glass-nav border border-white/10 rounded-[20px] transition-all shadow-[0_10_30px_rgba(0,0,0,0.5)]">
+        <div class="px-8 h-20 flex justify-between items-center w-full">
+            
+            <!-- Premium 8D Hyper-Cube Logo -->
+            <a href="/" class="flex items-center gap-4 group cursor-pointer">
+                <div class="relative w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform duration-700" style="perspective: 800px;">
+                    <!-- Outer Infinity Rings -->
+                    <div class="absolute inset-0 rounded-full border border-kinetic-red/30 border-t-kinetic-red animate-[spin_4s_linear_infinite] group-hover:shadow-[0_0_20px_rgba(232,40,43,0.5)] transition-all"></div>
+                    <div class="absolute inset-[3px] rounded-full border border-white/10 border-b-white animate-[spin_3s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-[6px] rounded-full border border-kinetic-red/10 border-l-kinetic-red animate-[spin_5s_linear_infinite]"></div>
+                    
+                    <!-- Inner 3D Diamond Core -->
+                    <div class="relative w-6 h-6 animate-[spin_8s_linear_infinite]" style="transform-style: preserve-3d;">
+                        <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red to-[#500000] opacity-80 rounded shadow-[0_0_20px_rgba(232,40,43,0.8)]" style="transform: rotate(45deg) translateZ(-5px);"></div>
+                        <div class="absolute inset-[1px] bg-[#0A0A0A] rounded border border-kinetic-red/50" style="transform: rotate(45deg) translateZ(5px);"></div>
+                    </div>
+                    
+                    <!-- Floating 'E' -->
+                    <span class="absolute z-20 font-display font-black text-white text-[22px] tracking-tighter" style="text-shadow: 0 0 15px rgba(232,40,43,1), 0 0 30px rgba(255,255,255,0.5);">E</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-black text-[20px] leading-none tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">Elevix</span>
+                    <span class="font-mono text-[8px] text-kinetic-red tracking-[0.4em] uppercase font-bold mt-0.5" style="text-shadow: 0 0 8px rgba(232,40,43,0.8);">Digital</span>
+                </div>
+            </a>
+
+            <!-- Links -->
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="/our-story/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Our Story</a>
+                <button id="services-trigger-btn" onclick="window.location.href='/services/'">Services <svg class="mega-chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                <a href="/case-studies/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Case Studies</a>
+                <a href="/blogs/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Blogs</a>
+                <a href="/careers/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Careers</a>
+                <a href="/contact/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Contact Us</a>
+            </div>
+
+            <!-- Let's Talk CTA Button -->
+            <button onclick="window.location.href='/contact/'" class="bg-kinetic-red text-white px-8 py-3 rounded-full text-[14px] font-bold hover:bg-[#ff3333] transition-all shadow-[0_0_15px_rgba(232,40,43,0.3)] hover:shadow-[0_0_25px_rgba(232,40,43,0.5)]">
+                Let's Talk
+            </button>
+        </div>
+
+    <!-- SERVICES MEGA MENU — FULL WIDTH -->
+    <div id="services-mega-panel" style="display:none; position:fixed; top:104px; left:0; right:0; z-index:9999;">
+        <div style="background:rgba(8,8,8,0.98); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid rgba(255,255,255,0.07); box-shadow:0 20px 60px rgba(0,0,0,0.85);">
+            <div style="padding:12px 48px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:12px;">
+                <span style="width:6px;height:6px;border-radius:50%;background:#E8282B;display:inline-block;box-shadow:0 0 8px rgba(232,40,43,0.7);"></span>
+                <span style="font-family:'Space Mono',monospace;font-size:9px;color:#E8282B;text-transform:uppercase;letter-spacing:0.28em;font-weight:700;">SERVICES / 6 PILLARS / 36 CAPABILITIES</span>
+                <a href="/services/" style="margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.15em;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E8282B'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">VIEW ALL &#8599;</a>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap: 15px 40px; padding: 16px 32px 24px 32px;">
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/web-development/'"><div class="mega-col-num">01 / 06</div><h3 class="mega-col-title" title="Go to Web Development">WEB DEVELOPMENT</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> NEXT.JS DEVELOPMENT</li><li class="mega-col-item"><span class="mega-dash"></span> WORDPRESS WEBSITES</li><li class="mega-col-item"><span class="mega-dash"></span> E-COMMERCE WEBSITES</li><li class="mega-col-item"><span class="mega-dash"></span> LANDING PAGES</li><li class="mega-col-item"><span class="mega-dash"></span> MAINTENANCE &amp; SUPPORT</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/app-development/'"><div class="mega-col-num">02 / 06</div><h3 class="mega-col-title" title="Go to App Development">APP DEVELOPMENT</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> NATIVE IOS &amp; ANDROID</li><li class="mega-col-item"><span class="mega-dash"></span> REACT NATIVE APPS</li><li class="mega-col-item"><span class="mega-dash"></span> FLUTTER DEVELOPMENT</li><li class="mega-col-item"><span class="mega-dash"></span> UI/UX APP DESIGN</li><li class="mega-col-item"><span class="mega-dash"></span> SCALABLE ARCHITECTURE</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/ai-automation/'"><div class="mega-col-num">03 / 06</div><h3 class="mega-col-title" title="Go to AI Automation">AI AUTOMATION</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> AI VOICE AGENTS</li><li class="mega-col-item"><span class="mega-dash"></span> WHATSAPP AUTOMATION</li><li class="mega-col-item"><span class="mega-dash"></span> AI WEBSITE CHATBOTS</li><li class="mega-col-item"><span class="mega-dash"></span> CRM &amp; LEAD AUTOMATION</li><li class="mega-col-item"><span class="mega-dash"></span> CUSTOM N8N WORKFLOWS</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/design-creative/'"><div class="mega-col-num">04 / 06</div><h3 class="mega-col-title" title="Go to Design &amp; Creatives">DESIGN &amp; CREATIVES</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> BRANDING &amp; IDENTITY</li><li class="mega-col-item"><span class="mega-dash"></span> GRAPHIC DESIGN</li><li class="mega-col-item"><span class="mega-dash"></span> MOTION GRAPHICS</li><li class="mega-col-item"><span class="mega-dash"></span> AI VIDEO PRODUCTION</li><li class="mega-col-item"><span class="mega-dash"></span> PRINT &amp; PACKAGING</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/seo-services/'"><div class="mega-col-num">05 / 06</div><h3 class="mega-col-title" title="Go to SEO Services">SEO SERVICES</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> SEO STRATEGY &amp; ROADMAP</li><li class="mega-col-item"><span class="mega-dash"></span> SEO AUDIT &amp; GROWTH PLAN</li><li class="mega-col-item"><span class="mega-dash"></span> LOCAL SEO</li><li class="mega-col-item"><span class="mega-dash"></span> TECHNICAL SEO</li><li class="mega-col-item"><span class="mega-dash"></span> AI SEARCH OPTIMIZATION</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/digital-marketing/'"><div class="mega-col-num">06 / 06</div><h3 class="mega-col-title" title="Go to Digital Marketing">DIGITAL MARKETING</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> PERFORMANCE MARKETING</li><li class="mega-col-item"><span class="mega-dash"></span> SOCIAL MEDIA MANAGEMENT</li><li class="mega-col-item"><span class="mega-dash"></span> EMAIL MARKETING</li><li class="mega-col-item"><span class="mega-dash"></span> CONVERSION RATE OPTIMIZATION</li><li class="mega-col-item"><span class="mega-dash"></span> MARKETING FUNNELS</li></ul></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>(function(){var t=document.getElementById('services-trigger-btn'),p=document.getElementById('services-mega-panel');if(!t||!p)return;var h;function s(){clearTimeout(h);p.style.display='block';p.style.animation='none';p.offsetHeight;p.style.animation='megaFadeIn 0.2s ease forwards';t.classList.add('active');}function d(){h=setTimeout(function(){p.style.display='none';t.classList.remove('active');},180);}t.addEventListener('mouseenter',s);t.addEventListener('mouseleave',d);p.addEventListener('mouseenter',s);p.addEventListener('mouseleave',d);})();</script>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] pt-32 pb-16 px-6 overflow-hidden flex items-center bg-[#0a0a0a]">
+        <!-- Animated Background Mesh/Orb (exactly like Our Story / Services) -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <!-- Pulsing Red Core -->
+            <div class="absolute top-[10%] left-[20%] w-[600px] h-[600px] bg-kinetic-red rounded-full mix-blend-screen filter blur-[150px] opacity-20 animate-[pulse_4s_ease-in-out_infinite]"></div>
+            <!-- Rotating Dark Core -->
+            <div class="absolute bottom-[0%] right-[10%] w-[500px] h-[500px] bg-[#500000] rounded-full mix-blend-screen filter blur-[120px] opacity-30 animate-[spin_10s_linear_infinite]"></div>
+            <!-- Grid overlay -->
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)]" style="background-size: 50px 50px;"></div>
+            <!-- Scanline -->
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent h-[200%] animate-[scan_6s_linear_infinite]"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-16 relative z-10 w-full mt-20 lg:mt-12">
+            
+            <!-- Left Side -->
+            <div class="w-full lg:w-[55%]">
+                <div class="flex items-center gap-4 text-on-secondary-container text-[14px] font-mono tracking-widest mb-12">
+                    <a href="/" class="hover:text-white transition-colors">Home</a>
+                    <span class="text-white/30">/</span>
+                    <span class="text-white">Blog</span>
+                </div>
+                
+                <div class="flex items-center gap-3 mb-8 px-4 py-2 border border-white/10 rounded-full w-max bg-[#0A0A0A]/50 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-kinetic-red"></span>
+                    <span class="font-mono text-[10px] text-white uppercase tracking-[0.2em] font-bold">THE ELEVIX BRIEF</span>
+                </div>
+                
+                <h1 class="font-display font-bold text-[60px] md:text-[80px] lg:text-[100px] leading-[0.9] tracking-tighter text-white mb-8">
+                    Playbooks from the build.
+                </h1>
+                
+                <p class="font-display text-[16px] md:text-[18px] text-on-secondary-container leading-[1.6] mb-12 max-w-lg">
+                    Long-form field notes on AI automation, growth marketing, and the systems we actually ship — not content for content's sake.
+                </p>
+                
+                <div class="flex flex-wrap items-center gap-8">
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-kinetic-red text-white px-8 py-4 rounded-[30px] font-display font-bold text-[16px] hover:bg-[#ff3333] transition-all shadow-[0_0_20px_rgba(232,40,43,0.3)] hover:shadow-[0_0_35px_rgba(232,40,43,0.6)]">
+                        Book a Strategy Call ↗
+                    </a>
+                    <a href="/case-studies/" class="text-on-secondary-container font-display font-bold text-[16px] hover:text-white transition-colors flex items-center gap-2">
+                        See case studies ↗
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Side (Specs Card) -->
+            <div class="w-full lg:w-[45%]">
+                <div class="bg-[#0f0f0f]/80 backdrop-blur-xl border border-white/5 rounded-2xl p-8 md:p-10 relative overflow-hidden">
+                    <!-- Red subtle gradient from right side -->
+                    <div class="absolute top-0 right-0 bottom-0 w-[200px] bg-gradient-to-l from-kinetic-red/10 to-transparent pointer-events-none rounded-r-2xl"></div>
+
+                    <!-- Header -->
+                    <div class="flex justify-between items-center mb-10 relative z-10">
+                        <span class="font-mono text-[10px] text-neutral-500 tracking-[0.2em] uppercase flex items-center gap-4">
+                            <span class="w-8 h-[1px] bg-kinetic-red/50"></span> SPECS
+                        </span>
+                        <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] uppercase flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-kinetic-red animate-pulse"></span> LIVE
+                        </span>
+                    </div>
+
+                    <!-- Rows -->
+                    <div class="space-y-6 relative z-10">
+                        <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                            <span class="font-mono text-[10px] text-neutral-500 tracking-[0.2em] uppercase">FORMAT</span>
+                            <span class="font-mono text-[12px] text-white tracking-[0.1em] font-bold uppercase text-right">LONG-FORM</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                            <span class="font-mono text-[10px] text-neutral-500 tracking-[0.2em] uppercase">CADENCE</span>
+                            <span class="font-mono text-[12px] text-white tracking-[0.1em] font-bold uppercase text-right">2x MONTHLY</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                            <span class="font-mono text-[10px] text-neutral-500 tracking-[0.2em] uppercase">TOPICS</span>
+                            <span class="font-mono text-[12px] text-white tracking-[0.1em] font-bold uppercase text-right">AI • GROWTH • SYSTEMS</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                            <span class="font-mono text-[10px] text-neutral-500 tracking-[0.2em] uppercase">AUTHORS</span>
+                            <span class="font-mono text-[12px] text-white tracking-[0.1em] font-bold uppercase text-right">ELEVIX TEAM <span class="text-neutral-500 block md:inline">(LAHORE, PAK)</span></span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                            <span class="font-mono text-[10px] text-neutral-500 tracking-[0.2em] uppercase">STATUS</span>
+                            <span class="font-mono text-[12px] text-kinetic-red tracking-[0.1em] font-bold uppercase text-right">PUBLISHING</span>
+                        </div>
+                    </div>
+
+                    <!-- Footer Link -->
+                    <a href="#contact" class="flex justify-between items-center mt-8 font-mono text-[10px] text-white tracking-[0.2em] uppercase font-bold hover:text-kinetic-red transition-colors relative z-10 w-full group">
+                        BOOK A 30-MIN AUDIT 
+                        <span class="group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    
+    <!-- LATEST DROPS SECTION -->
+    <section class="relative bg-[#0a0a0a] py-24 px-6 z-10 border-t border-white/5 overflow-hidden">
+        
+        <!-- Background Accents -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="absolute top-0 right-0 w-[800px] h-[800px] bg-kinetic-red/5 rounded-full mix-blend-screen filter blur-[150px] opacity-30"></div>
+            <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-kinetic-red/5 rounded-full mix-blend-screen filter blur-[120px] opacity-20"></div>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto relative z-10">
+            <!-- Header -->
+            <div class="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+                <div>
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-[1px] bg-kinetic-red"></div>
+                        <span class="font-mono text-[10px] text-kinetic-red font-bold uppercase tracking-[0.3em]">// 01. LATEST</span>
+                    </div>
+                    <h2 class="font-display font-black text-4xl md:text-5xl lg:text-[64px] leading-[1.05] tracking-tighter text-white">
+                        The Elevix Digital Brief —<br/><span class="text-neutral-500">latest drops.</span>
+                    </h2>
+                </div>
+            </div>
+            
+            <!-- Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8 md:gap-10">
+
+                <!-- Card 1 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog_wordpress_1785439028977.png" alt="Why Custom WordPress Still Rules the Enterprise Web" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8]  brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">WORDPRESS DEV</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">7 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Why Custom WordPress Still Rules the Enterprise Web
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            A no-BS breakdown of why heavily customized WordPress beats modern JS frameworks for high-velocity marketing teams.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">10 JUL 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog_ecommerce_1785439047944.png" alt="E-commerce Website Development: Shopify vs WooCommerce" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8]  brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">E-COMMERCE WEBSITES</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">8 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            E-commerce Website Development: Shopify vs WooCommerce
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Shopify has won the platform war, but WooCommerce is still the choice for complex integrations. Here is the exact matrix we use.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">04 JUL 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog_seo_1785439037774.png" alt="The 90-Day SEO Growth Plan: What Moves in Month 1" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8]  brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">SEO STRATEGY</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">7 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            The 90-Day SEO Growth Plan: What Moves in Month 1
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            What a 90-day SEO growth plan really delivers: crawling, canonicals, schema markup, and foundational elements that move the needle.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">29 JUN 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog_dev_1785439070169.png" alt="Next.js Architecture: Building Scalable Frontend Systems" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8]  brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">NEXT.JS DEVELOPMENT</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">6 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Next.js Architecture: Building Scalable Frontend Systems
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            How migrating to Next.js and Vercel transforms site speed and developer velocity. A technical teardown of App Router.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">22 JUN 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog_branding_1785439080670.png" alt="Visual Systems That Actually Convert: Beyond the Logo" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">BRANDING & IDENTITY</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">5 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Visual Systems That Actually Convert: Beyond the Logo
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            A logo is not a brand. How we build comprehensive design systems that dictate UI/UX, motion graphics, and consistency.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">15 JUN 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/blog_automation_1785439095302.png" alt="Saving 40 Hours a Week: The Anatomy of n8n Workflows" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">CUSTOM N8N WORKFLOWS</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">9 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Saving 40 Hours a Week: The Anatomy of n8n Workflows
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Connecting CRMs, billing systems, and Slack without Zapier taxes. The blueprint for self-hosted automation infrastructure.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">08 JUN 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ai_automation_1_1785438881826.png" alt="Never Lose a Qualified Lead Again: AI Routing Protocols" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">CRM AUTOMATION</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">7 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Never Lose a Qualified Lead Again: AI Routing Protocols
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            How integrating AI voice agents and WhatsApp bots directly into your CRM guarantees a sub-5-minute response time.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">01 JUN 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ai_dashboard_2_1785438891161.png" alt="Dashboards That Tell the Truth: Tracking What Matters" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">PERFORMANCE MARKETING</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">8 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Dashboards That Tell the Truth: Tracking What Matters
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Vanity metrics kill ad spend. How to set up server-side tracking, custom GA4 events, and Looker Studio dashboards.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">25 MAY 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ai_growth_3_1785438901613.png" alt="Scaling Systems from $10k to $100k MRR: Engineering Growth" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">GROWTH STRATEGY</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">12 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Scaling Systems from $10k to $100k MRR: Engineering Growth
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Growth isn't hacking, it's engineering. The sequential systems of CRO, technical SEO, and automated marketing funnels.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">18 MAY 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ai_gears_5_1785438912644.png" alt="Deep Dive into Schema & Canonical Fixes That Saved Traffic" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">TECHNICAL AUDITS</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">10 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Deep Dive into Schema & Canonical Fixes That Saved Traffic
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            A technical post-mortem on fixing catastrophic JavaScript rendering errors, duplicate content loops, and broken data.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">11 MAY 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ai_brain_7_1785438937276.png" alt="Preparing Your Brand for the SGE Era: AI Overviews" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">AI SEARCH</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">7 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Preparing Your Brand for the SGE Era: AI Overviews
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Google is fundamentally changing how users search. How to structure your content and authority to appear in AI Overviews.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">04 MAY 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ai_mobile_8_1785438946358.png" alt="Native vs Flutter in 2026: Choosing Your App Tech Stack" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100 contrast-[1.25] saturate-[1.8] hue-rotate-[135deg] brightness-95">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">NATIVE APPS</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">8 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Native vs Flutter in 2026: Choosing Your App Tech Stack
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            When to go full Native Swift/Kotlin, and when Flutter's cross-platform capabilities are the smart business decision.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">27 APR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/local_seo_blog_1786285922453.png" alt="Dominate Google Business: The 2026 Local Ranking Blueprint" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">LOCAL SEO</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">6 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Dominate Google Business: The 2026 Local Ranking Blueprint
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Why hyper-local citations, review velocity, and geo-tagged schema are outperforming traditional backlinks in local maps.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">20 APR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/meta_ads_blog_1786285936244.png" alt="Performance Creative: Engineering Meta Ads That Convert" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">META ADS</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">9 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Performance Creative: Engineering Meta Ads That Convert
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Bidding algorithms are commoditized. The only leverage left is creative. How we build high-converting hook-driven video ads.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">13 APR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/advanced_n8n_blog_1786285951410.png" alt="Advanced n8n: Building Unbreakable AI Data Pipelines" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">AI AUTOMATION</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">11 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Advanced n8n: Building Unbreakable AI Data Pipelines
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Beyond simple triggers. How to use webhooks, complex JSON parsing, and AI summarization nodes to replace human data entry.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">06 APR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 16 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/voice_ai_blog_1786285968209.png" alt="Deploying AI Voice Agents for High-Ticket Real Estate" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">VOICE AI</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">8 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Deploying AI Voice Agents for High-Ticket Real Estate
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            How conversational AI agents are qualifying inbound leads 24/7 and booking appointments straight into agent calendars.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">30 MAR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 17 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/cro_blog_1786285985524.png" alt="Conversion Rate Optimization: Finding the Hidden Revenue" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">CRO MASTERCLASS</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">14 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Conversion Rate Optimization: Finding the Hidden Revenue
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            A 1% increase in conversion rate can double your profit. The multivariate testing frameworks we use to turn clicks into cash.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">23 MAR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 18 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/b2b_linkedin_blog_1786285998349.png" alt="LinkedIn Automation That Doesn't Look Like Spam" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">B2B OUTREACH</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">7 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            LinkedIn Automation That Doesn't Look Like Spam
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Cold outreach is dead. Hyper-personalized, AI-researched, account-based outreach is the new standard for B2B pipeline.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">16 MAR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 19 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/web_vitals_blog_1786286009842.png" alt="Technical Audits: Achieving 99+ Core Web Vitals Scores" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">CORE WEB VITALS</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">10 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Technical Audits: Achieving 99+ Core Web Vitals Scores
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            LCP, CLS, and INP decoded. Why shaving 300ms off your Time to First Byte directly correlates with enterprise sales volume.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">09 MAR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 20 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/ai_video_blog_1786286023269.png" alt="Scaling Ad Creative with AI Video Generation Tools" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">VIDEO MARKETING</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">8 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Scaling Ad Creative with AI Video Generation Tools
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            How Sora, Runway, and Midjourney are transforming the economics of video production for direct response marketing.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">02 MAR 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 21 -->
+                <div class="group relative flex flex-col bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-3 hover:scale-[1.02] hover:shadow-[0_20px_50px_rgba(232,40,43,0.25)] hover:border-kinetic-red/50 cursor-pointer h-full z-10 hover:z-20">
+                    <!-- Neon Sweep Effect -->
+                    <div class="absolute inset-0 bg-gradient-to-tr from-kinetic-red/0 via-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <!-- Image -->
+                    <div class="w-full h-60 overflow-hidden relative border-b border-white/10">
+                        <div class="absolute inset-0 bg-[#111] z-0"></div>
+                        <img src="<?php echo get_template_directory_uri(); ?>/assets/images/analytics_blog_1786286035899.png" alt="Attribution Modeling: Connecting Offline Sales to Online Ads" class="w-full h-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-110 relative z-10 opacity-90 group-hover:opacity-100">
+                        <!-- Glow overlay -->
+                        <div class="absolute inset-0 bg-kinetic-red mix-blend-overlay opacity-0 group-hover:opacity-20 transition-opacity duration-700 z-20 pointer-events-none"></div>
+                    </div>
+                    
+                    <!-- Content -->
+                    <div class="p-8 flex flex-col flex-grow relative z-30">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-mono text-[9px] text-kinetic-red font-bold uppercase tracking-[0.2em]">MARKETING ANALYTICS</span>
+                            <span class="font-mono text-[9px] text-neutral-500 uppercase tracking-[0.2em]">12 MIN READ</span>
+                        </div>
+                        
+                        <h3 class="font-display text-[22px] font-bold text-white leading-[1.2] mb-4 group-hover:text-kinetic-red transition-colors duration-500 line-clamp-2">
+                            Attribution Modeling: Connecting Offline Sales to Online Ads
+                        </h3>
+                        
+                        <p class="font-display text-[14px] text-on-secondary-container leading-[1.6] mb-8 flex-grow line-clamp-3">
+                            Solving the iOS14 attribution nightmare. How to use server-to-server tracking to finally understand your true Customer Acquisition Cost.
+                        </p>
+                        
+                        <div class="flex justify-between items-center pt-6 border-t border-white/10 mt-auto group-hover:border-kinetic-red/30 transition-colors duration-500">
+                            <span class="font-mono text-[9px] text-neutral-500 tracking-[0.2em] uppercase">23 FEB 2026</span>
+                            <span class="font-mono text-[10px] text-white font-bold tracking-[0.2em] uppercase flex items-center gap-2 group-hover:text-kinetic-red transition-colors duration-500">
+                                READ <span class="group-hover:translate-x-2 transition-transform duration-500 ease-out">↗</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <!-- View All Button -->
+            <div class="mt-20 text-center">
+                <a href="#contact" class="inline-flex items-center gap-3 bg-transparent border border-white/20 text-white px-10 py-5 rounded-[40px] font-display font-bold text-[14px] uppercase tracking-wide hover:border-kinetic-red hover:bg-kinetic-red hover:shadow-[0_0_30px_rgba(232,40,43,0.5)] transition-all duration-500 group">
+                    Book an Audit <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    
+
+<!-- PROOF SECTION -->
+<section class="py-24 px-6 bg-[#050505] border-t border-white/5 relative z-10 overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(232,40,43,0.03)_0%,transparent_70%)] pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto w-full relative z-10">
+        <div class="mb-16">
+            <div class="flex items-center gap-2 inline-block py-1 px-3 border border-white/10 rounded-full bg-white/5 mb-6 w-max">
+                <div class="w-2 h-2 rounded-full bg-kinetic-red"></div>
+                <span class="font-mono text-stark-white text-[10px] font-bold tracking-[0.2em] uppercase">
+                    Proof, not promises
+                </span>
+            </div>
+            <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tighter leading-[1.1] max-w-3xl">
+                Results that speak for themselves.
+            </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <div class="bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-kinetic-red/30 transition-colors duration-500 group relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="mb-8 flex justify-between items-start relative z-10">
+                    <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] uppercase font-bold">SOFTWARE COMPANIES</span>
+                </div>
+                <div class="mb-8 relative z-10">
+                    <div class="font-display text-5xl font-black text-white mb-2 tracking-tighter">63 Lakh<span class="text-kinetic-red text-3xl">PKR</span></div>
+                    <div class="text-on-secondary-container font-mono text-xs uppercase tracking-wider">Generated in 1 Year</div>
+                </div>
+                <p class="text-sm text-neutral-400 font-display leading-relaxed relative z-10">
+                    Scaled their pipeline and automated their backend infrastructure, resulting in massive yearly growth in the Pakistani tech sector.
+                </p>
+            </div>
+
+            <div class="bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-kinetic-red/30 transition-colors duration-500 group relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="mb-8 flex justify-between items-start relative z-10">
+                    <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] uppercase font-bold">ECOMMERCE AUTOMATION</span>
+                </div>
+                <div class="mb-8 relative z-10">
+                    <div class="font-display text-5xl font-black text-white mb-2 tracking-tighter">300<span class="text-kinetic-red text-3xl">%</span></div>
+                    <div class="text-on-secondary-container font-mono text-xs uppercase tracking-wider">Increase in efficiency</div>
+                </div>
+                <p class="text-sm text-neutral-400 font-display leading-relaxed relative z-10">
+                    Replaced manual data entry with custom AI workflows, freeing up 40+ hours a week for the operations team.
+                </p>
+            </div>
+
+            <div class="bg-[#111]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 hover:border-kinetic-red/30 transition-colors duration-500 group relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div class="mb-8 flex justify-between items-start relative z-10">
+                    <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] uppercase font-bold">B2B LEAD GEN</span>
+                </div>
+                <div class="mb-8 relative z-10">
+                    <div class="font-display text-5xl font-black text-white mb-2 tracking-tighter">45<span class="text-kinetic-red text-3xl">+</span></div>
+                    <div class="text-on-secondary-container font-mono text-xs uppercase tracking-wider">Qualified appointments</div>
+                </div>
+                <p class="text-sm text-neutral-400 font-display leading-relaxed relative z-10">
+                    Built a hyper-personalized outreach system that booked more sales calls in 30 days than the previous two quarters combined.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- NEW CTA SECTION -->
+<section class="py-32 px-6 bg-[#050505] relative z-10 border-t border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-center mb-10 font-mono text-[10px] tracking-[0.2em] uppercase text-white/50 fade-up">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 bg-kinetic-red shadow-[0_0_10px_rgba(232,40,43,0.8)] animate-pulse"></div>
+                    ACCEPTING CLIENTS • 2026
+                </div>
+                <div>LAHORE, PAKISTAN</div>
+            </div>
+            <h1 class="font-display font-black text-[60px] sm:text-[90px] md:text-[130px] lg:text-[150px] leading-[0.85] tracking-tighter text-white uppercase glitch-text fade-up" data-text="READY TO AUTOMATE THE IMPOSSIBLE?">
+                READY TO <span class="text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">AUTOMATE</span><br/>
+                THE <span class="text-kinetic-red drop-shadow-[0_0_20px_rgba(232,40,43,0.5)]">IMPOSSIBLE?</span>
+            </h1>
+        </div>
+    </section>
+
+
+<footer id="footer" class="bg-[#050505] relative z-10 border-t border-white/10">
+        <!-- Top Info Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-white/10">
+            <!-- HQ -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col items-start justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span class="font-mono text-[10px] text-white/50 tracking-[0.2em] uppercase font-bold">HQ</span>
+                </div>
+                <p class="font-display text-white text-[16px] leading-relaxed font-medium">
+                    Lahore, Pakistan
+                </p>
+            </div>
+            
+            <!-- CALL -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col items-start justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span class="font-mono text-[10px] text-white/50 tracking-[0.2em] uppercase font-bold">CALL</span>
+                </div>
+                <p class="font-display text-white text-[16px] leading-relaxed font-bold">
+                    +92 300 000
+                </p>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="p-8 md:p-12 flex flex-col items-start justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span class="font-mono text-[10px] text-white/50 tracking-[0.2em] uppercase font-bold">EMAIL</span>
+                </div>
+                <p class="font-display text-white text-[16px] leading-relaxed font-medium">
+                    info@elevix.com
+                </p>
+            </div>
+        </div>
+
+        <!-- Services Header -->
+        <div class="px-8 md:px-12 py-6 border-b border-white/10 flex justify-between items-center bg-[#080808]">
+            <span class="font-mono text-[10px] text-white/40 tracking-[0.3em] uppercase font-bold">SERVICES / 6 PILLARS / 36 CAPABILITIES</span>
+            <a href="#" class="font-mono text-[10px] text-white hover:text-kinetic-red transition-colors tracking-[0.2em] uppercase font-bold flex items-center gap-2">VIEW ALL ↗</a>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-white/10">
+            <!-- 01 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/web-development/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>01 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">WEB DEVELOPMENT</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> NEXT.JS DEVELOPMENT</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> WORDPRESS WEBSITES</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> E-COMMERCE WEBSITES</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> LANDING PAGES</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> MAINTENANCE & SUPPORT</li>
+                </ul>
+            </div>
+            
+            <!-- 02 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/app-development/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>02 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">APP DEVELOPMENT</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> NATIVE IOS & ANDROID</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> REACT NATIVE APPS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> FLUTTER DEVELOPMENT</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> UI/UX APP DESIGN</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SCALABLE ARCHITECTURE</li>
+                </ul>
+            </div>
+
+            <!-- 03 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 border-white/10 md:border-transparent group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/ai-automation/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>03 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">AI AUTOMATION</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI VOICE AGENTS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> WHATSAPP AUTOMATION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI WEBSITE CHATBOTS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> CRM & LEAD AUTOMATION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> CUSTOM N8N WORKFLOWS</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-white/10">
+            <!-- 04 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/design-creative/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>04 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">DESIGN & CREATIVES</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> BRANDING & IDENTITY</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> GRAPHIC DESIGN</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> MOTION GRAPHICS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI VIDEO PRODUCTION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> PRINT & PACKAGING</li>
+                </ul>
+            </div>
+            
+            <!-- 05 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/seo-services/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>05 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">SEO SERVICES</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SEO STRATEGY & ROADMAP</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SEO AUDIT & GROWTH PLAN</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> LOCAL SEO</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> TECHNICAL SEO</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI SEARCH OPTIMIZATION</li>
+                </ul>
+            </div>
+
+            <!-- 06 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 border-white/10 md:border-transparent group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/digital-marketing/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>06 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">DIGITAL MARKETING</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> PERFORMANCE MARKETING</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SOCIAL MEDIA MANAGEMENT</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> EMAIL MARKETING</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> CONVERSION RATE OPTIMIZATION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> MARKETING FUNNELS</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Links -->
+        <div class="grid grid-cols-1 md:grid-cols-3">
+            <!-- COMPANY -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col">
+                <span class="font-mono text-[10px] text-white/40 tracking-[0.2em] font-bold uppercase mb-10 block">COMPANY</span>
+                <div class="grid grid-cols-2 gap-y-8 mt-auto">
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">OUR STORY</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">CASE STUDIES</a>
+                    <a href="/careers/" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">CAREERS</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">CONTACT</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">BLOGS</a>
+                </div>
+            </div>
+
+            <!-- LEGAL -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col">
+                <span class="font-mono text-[10px] text-white/40 tracking-[0.2em] font-bold uppercase mb-10 block">LEGAL</span>
+                <div class="flex flex-col gap-y-8 mt-auto">
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">PRIVACY POLICY</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">TERMS OF SERVICE</a>
+                </div>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="p-8 md:p-12 flex flex-col">
+                <span class="font-mono text-[10px] text-white/40 tracking-[0.2em] font-bold uppercase mb-10 block">SOCIAL</span>
+                <div class="flex flex-wrap gap-4 mt-auto">
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">f</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">in</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">yt</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">x</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">be</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6D Scanline Massive Footer Logotype -->
+        <div class="w-full relative overflow-hidden bg-black flex flex-col items-center justify-center pt-24 pb-12">
+            <!-- 6D Grid & Scanline Background -->
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)]" style="background-size: 50px 50px;"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-kinetic-red/10 to-transparent h-[100%] animate-[scan_4s_linear_infinite] pointer-events-none"></div>
+            
+            <!-- Massive Text -->
+            <h1 class="relative z-10 w-full text-center px-4 font-display font-black leading-[0.8] tracking-tighter text-transparent opacity-90 transition-all duration-700 hover:opacity-100 hover:scale-105" style="-webkit-text-stroke: 2px rgba(255,255,255,0.9); font-size: clamp(4rem, 15vw, 15vw); background: linear-gradient(180deg, #ffffff 0%, #333333 100%); -webkit-background-clip: text;">
+                ELEVIX<br/>DIGITAL
+            </h1>
+        </div>
+    </footer>
+
+    <!-- Floating Chat Button -->
+    <div class="fixed bottom-6 right-6 w-14 h-14 bg-kinetic-red rounded-full flex items-center justify-center cursor-pointer z-[100] shadow-[0_0_20px_rgba(232,40,43,0.4)] hover:scale-110 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+</body>
+</html>

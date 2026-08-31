@@ -1,0 +1,983 @@
+<?php
+/**
+ * Template Name: Contact Us
+ * Slug: contact
+ */
+?>
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ELEVIX DIGITAL | AI-Powered Marketing & Automation in Lahore, Pakistan</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+    
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "deep-obsidian": "#0A0A0A",
+              "kinetic-red": "#E8282B",
+              "stark-white": "#FDFDFD",
+              "surface-gray": "#141414",
+              "on-secondary-container": "#A3A3A3"
+            },
+            fontFamily: {
+              "display": ["'Plus Jakarta Sans'", "sans-serif"],
+              "mono": ["'Space Mono'", "monospace"],
+            }
+          },
+        },
+      }
+    </script>
+
+    <style>
+        body {
+            background-color: #0A0A0A;
+            color: #FDFDFD;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            animation: marquee 12s linear infinite;
+        }
+
+        .fade-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Nav Glassmorphism */
+        .glass-nav {
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .tracking-ultra-tight {
+            letter-spacing: -0.04em;
+        }
+
+        /* Mouse tracking for Service Spotlight */
+        .service-card {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        /* === ELITE ANIMATIONS === */
+
+        /* SVG Line Draw for How We Work */
+        .process-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+        }
+
+        /* Character split animation */
+        .split-char {
+            display: inline-block;
+            overflow: hidden;
+        }
+        .char {
+            display: inline-block;
+            transform: translateY(110%);
+            opacity: 0;
+        }
+
+        /* Word reveal clip */
+        .word-reveal {
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        /* Glitch Effect for Banner */
+        @keyframes glitch1 {
+            0%, 100% { clip-path: inset(0 0 95% 0); transform: translate(-2px, 0); }
+            20% { clip-path: inset(10% 0 80% 0); transform: translate(2px, 0); }
+            40% { clip-path: inset(40% 0 50% 0); transform: translate(-1px, 0); }
+            60% { clip-path: inset(70% 0 20% 0); transform: translate(1px, 0); }
+            80% { clip-path: inset(90% 0 5% 0); transform: translate(-2px, 0); }
+        }
+        @keyframes glitch2 {
+            0%, 100% { clip-path: inset(50% 0 30% 0); transform: translate(2px, 0); color: #E8282B; }
+            25% { clip-path: inset(20% 0 60% 0); transform: translate(-2px, 0); }
+            50% { clip-path: inset(80% 0 5% 0); transform: translate(1px, 0); color: #fff; }
+            75% { clip-path: inset(5% 0 85% 0); transform: translate(-1px, 0); }
+        }
+        .glitch-text {
+            position: relative;
+        }
+        /* pseudo-elements HIDDEN by default, only show briefly when JS adds .glitching */
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .glitch-text.glitching::before {
+            animation: glitch1 0.25s steps(1) infinite;
+            opacity: 0.5;
+            color: #E8282B;
+        }
+        .glitch-text.glitching::after {
+            animation: glitch2 0.25s steps(1) 0.04s infinite;
+            opacity: 0.4;
+        }
+
+        /* Counter number animation */
+        .counter-num {
+            display: inline-block;
+        }
+
+        /* Red underline reveal */
+        .red-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .red-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: #E8282B;
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 0 10px rgba(232, 40, 43, 0.6);
+        }
+        .red-underline.active::after { width: 100%; }
+
+        /* Process section overhaul */
+        .process-step-card {
+            border-left: 2px solid transparent;
+            transition: border-color 0.4s ease, background 0.4s ease;
+            position: relative;
+        }
+        .process-step-card.active-step {
+            border-left-color: #E8282B;
+            background: rgba(232, 40, 43, 0.04);
+        }
+        .process-step-card .step-num {
+            transition: all 0.4s ease;
+        }
+        .process-step-card.active-step .step-num {
+            color: #E8282B;
+            text-shadow: 0 0 20px rgba(232,40,43,0.5);
+        }
+
+        /* Magnetic button */
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Number ticker */
+        @keyframes ticker-up {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        /* Section entrance line */
+        .section-line-enter {
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .section-line-enter.visible { width: 100%; }
+        
+        /* 3D Logo Shine */
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 200%; }
+            100% { left: 200%; }
+        }
+        
+        /* 6D Scanline effect */
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        /* 9D Grid Hyper Move */
+        @keyframes gridHyperMove {
+            0% { transform: rotateX(70deg) translateY(0) translateZ(-200px); }
+            100% { transform: rotateX(70deg) translateY(60px) translateZ(-200px); }
+        }
+
+        /* Floating Particles */
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.1); }
+        }
+        /* ===== SERVICES MEGA MENU ===== */
+        @keyframes megaFadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        #services-trigger-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; gap: 4px; color: #A3A3A3; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 500; transition: color 0.2s; padding: 0; }
+        #services-trigger-btn:hover, #services-trigger-btn.active { color: #FDFDFD; }
+        .mega-chevron-icon { display: inline-block; transition: transform 0.3s ease; }
+        #services-trigger-btn.active .mega-chevron-icon { transform: rotate(180deg); }
+        .mega-col { padding: 28px 24px 32px; border-right: 1px solid rgba(255,255,255,0.06); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .mega-col:nth-child(3n) { border-right: none; }
+        .mega-col:nth-child(-n+3) { border-bottom: 1px solid rgba(255,255,255,0.07); }
+        .mega-col:hover { background: rgba(6,6,6,0.95); transform: translateY(-4px); box-shadow: 0 0 40px rgba(232,40,43,0.15); }
+        .mega-col-num { font-family: 'Space Mono', monospace; font-size: 9px; color: rgba(232,40,43,0.65); font-weight: 700; letter-spacing: 0.15em; margin-bottom:  4px; }
+        .mega-col-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 12px; font-weight: 800; color: #FDFDFD; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0  8px 0; padding-bottom:  8px; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.25s; }
+        .mega-col:hover .mega-col-title { color: #E8282B; }
+        .mega-col-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap:  6px; }
+        .mega-col-item { position: relative; display: inline-flex; align-items: center; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px; color: #d1d5db; text-decoration: none; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); font-weight: 500; cursor: pointer; transform: translateX(0); }
+        .mega-col-item:hover { color: #FDFDFD; transform: translateX(6px); }
+        .mega-col-item::before { content: ''; position: absolute; left: -14px; top: 50%; transform: translateY(-50%) scale(0); width: 5px; height: 5px; border-radius: 50%; background: #E8282B; opacity: 0; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .mega-col-item:hover::before { opacity: 1; transform: translateY(-50%) scale(1); box-shadow: 0 0 8px rgba(232, 40, 43, 0.6); }
+        .mega-col-item:hover .mega-dash { background: #E8282B; }
+        .mega-dash { width: 16px; height: 1px; background: rgba(255,255,255,0.2); flex-shrink: 0; display: inline-block; transition: background 0.2s; }
+    </style>
+</head>
+<body class="font-display bg-deep-obsidian">
+
+    <!-- TopNavBar (Elite Neogen Style) -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl z-50 glass-nav border border-white/10 rounded-[20px] transition-all shadow-[0_10_30px_rgba(0,0,0,0.5)]">
+        <div class="px-8 h-20 flex justify-between items-center w-full">
+            
+            <!-- Premium 8D Hyper-Cube Logo -->
+            <a href="/" class="flex items-center gap-4 group cursor-pointer">
+                <div class="relative w-12 h-12 flex items-center justify-center group-hover:scale-110 transition-transform duration-700" style="perspective: 800px;">
+                    <!-- Outer Infinity Rings -->
+                    <div class="absolute inset-0 rounded-full border border-kinetic-red/30 border-t-kinetic-red animate-[spin_4s_linear_infinite] group-hover:shadow-[0_0_20px_rgba(232,40,43,0.5)] transition-all"></div>
+                    <div class="absolute inset-[3px] rounded-full border border-white/10 border-b-white animate-[spin_3s_linear_infinite_reverse]"></div>
+                    <div class="absolute inset-[6px] rounded-full border border-kinetic-red/10 border-l-kinetic-red animate-[spin_5s_linear_infinite]"></div>
+                    
+                    <!-- Inner 3D Diamond Core -->
+                    <div class="relative w-6 h-6 animate-[spin_8s_linear_infinite]" style="transform-style: preserve-3d;">
+                        <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red to-[#500000] opacity-80 rounded shadow-[0_0_20px_rgba(232,40,43,0.8)]" style="transform: rotate(45deg) translateZ(-5px);"></div>
+                        <div class="absolute inset-[1px] bg-[#0A0A0A] rounded border border-kinetic-red/50" style="transform: rotate(45deg) translateZ(5px);"></div>
+                    </div>
+                    
+                    <!-- Floating 'E' -->
+                    <span class="absolute z-20 font-display font-black text-white text-[22px] tracking-tighter" style="text-shadow: 0 0 15px rgba(232,40,43,1), 0 0 30px rgba(255,255,255,0.5);">E</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-black text-[20px] leading-none tracking-tight uppercase text-transparent bg-clip-text bg-gradient-to-b from-white to-white/60 drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">Elevix</span>
+                    <span class="font-mono text-[8px] text-kinetic-red tracking-[0.4em] uppercase font-bold mt-0.5" style="text-shadow: 0 0 8px rgba(232,40,43,0.8);">Digital</span>
+                </div>
+            </a>
+
+            <!-- Links -->
+            <div class="hidden lg:flex items-center gap-10">
+                <a href="/our-story/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Our Story</a>
+                <button id="services-trigger-btn" onclick="window.location.href='/services/'">Services <svg class="mega-chevron-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg></button>
+                <a href="/case-studies/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Case Studies</a>
+                <a href="/blogs/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Blogs</a>
+                <a href="/careers/" class="text-on-secondary-container text-[14px] font-medium hover:text-white transition-colors">Careers</a>
+                <a href="#" class="text-white text-[14px] font-medium transition-colors">Contact Us</a>
+            </div>
+
+            <!-- Let's Talk CTA Button -->
+            <button onclick="window.location.href='/contact/'" class="bg-kinetic-red text-white px-8 py-3 rounded-full text-[14px] font-bold hover:bg-[#ff3333] transition-all shadow-[0_0_15px_rgba(232,40,43,0.3)] hover:shadow-[0_0_25px_rgba(232,40,43,0.5)]">
+                Let's Talk
+            </button>
+        </div>
+
+    <!-- SERVICES MEGA MENU — FULL WIDTH -->
+    <div id="services-mega-panel" style="display:none; position:fixed; top:104px; left:0; right:0; z-index:9999;">
+        <div style="background:rgba(8,8,8,0.98); backdrop-filter:blur(24px); -webkit-backdrop-filter:blur(24px); border-bottom:1px solid rgba(255,255,255,0.07); box-shadow:0 20px 60px rgba(0,0,0,0.85);">
+            <div style="padding:12px 48px; border-bottom:1px solid rgba(255,255,255,0.06); display:flex; align-items:center; gap:12px;">
+                <span style="width:6px;height:6px;border-radius:50%;background:#E8282B;display:inline-block;box-shadow:0 0 8px rgba(232,40,43,0.7);"></span>
+                <span style="font-family:'Space Mono',monospace;font-size:9px;color:#E8282B;text-transform:uppercase;letter-spacing:0.28em;font-weight:700;">SERVICES / 6 PILLARS / 36 CAPABILITIES</span>
+                <a href="/services/" style="margin-left:auto;font-family:'Space Mono',monospace;font-size:9px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.15em;text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='#E8282B'" onmouseout="this.style.color='rgba(255,255,255,0.35)'">VIEW ALL &#8599;</a>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap: 15px 40px; padding: 16px 32px 24px 32px;">
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/web-development/'"><div class="mega-col-num">01 / 06</div><h3 class="mega-col-title" title="Go to Web Development">WEB DEVELOPMENT</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> NEXT.JS DEVELOPMENT</li><li class="mega-col-item"><span class="mega-dash"></span> WORDPRESS WEBSITES</li><li class="mega-col-item"><span class="mega-dash"></span> E-COMMERCE WEBSITES</li><li class="mega-col-item"><span class="mega-dash"></span> LANDING PAGES</li><li class="mega-col-item"><span class="mega-dash"></span> MAINTENANCE &amp; SUPPORT</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/app-development/'"><div class="mega-col-num">02 / 06</div><h3 class="mega-col-title" title="Go to App Development">APP DEVELOPMENT</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> NATIVE IOS &amp; ANDROID</li><li class="mega-col-item"><span class="mega-dash"></span> REACT NATIVE APPS</li><li class="mega-col-item"><span class="mega-dash"></span> FLUTTER DEVELOPMENT</li><li class="mega-col-item"><span class="mega-dash"></span> UI/UX APP DESIGN</li><li class="mega-col-item"><span class="mega-dash"></span> SCALABLE ARCHITECTURE</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/ai-automation/'"><div class="mega-col-num">03 / 06</div><h3 class="mega-col-title" title="Go to AI Automation">AI AUTOMATION</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> AI VOICE AGENTS</li><li class="mega-col-item"><span class="mega-dash"></span> WHATSAPP AUTOMATION</li><li class="mega-col-item"><span class="mega-dash"></span> AI WEBSITE CHATBOTS</li><li class="mega-col-item"><span class="mega-dash"></span> CRM &amp; LEAD AUTOMATION</li><li class="mega-col-item"><span class="mega-dash"></span> CUSTOM N8N WORKFLOWS</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/design-creative/'"><div class="mega-col-num">04 / 06</div><h3 class="mega-col-title" title="Go to Design &amp; Creatives">DESIGN &amp; CREATIVES</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> BRANDING &amp; IDENTITY</li><li class="mega-col-item"><span class="mega-dash"></span> GRAPHIC DESIGN</li><li class="mega-col-item"><span class="mega-dash"></span> MOTION GRAPHICS</li><li class="mega-col-item"><span class="mega-dash"></span> AI VIDEO PRODUCTION</li><li class="mega-col-item"><span class="mega-dash"></span> PRINT &amp; PACKAGING</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/seo-services/'"><div class="mega-col-num">05 / 06</div><h3 class="mega-col-title" title="Go to SEO Services">SEO SERVICES</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> SEO STRATEGY &amp; ROADMAP</li><li class="mega-col-item"><span class="mega-dash"></span> SEO AUDIT &amp; GROWTH PLAN</li><li class="mega-col-item"><span class="mega-dash"></span> LOCAL SEO</li><li class="mega-col-item"><span class="mega-dash"></span> TECHNICAL SEO</li><li class="mega-col-item"><span class="mega-dash"></span> AI SEARCH OPTIMIZATION</li></ul></div>
+                <div class="mega-col cursor-pointer" onclick="window.location.href='/digital-marketing/'"><div class="mega-col-num">06 / 06</div><h3 class="mega-col-title" title="Go to Digital Marketing">DIGITAL MARKETING</h3><ul class="mega-col-list"><li class="mega-col-item"><span class="mega-dash"></span> PERFORMANCE MARKETING</li><li class="mega-col-item"><span class="mega-dash"></span> SOCIAL MEDIA MANAGEMENT</li><li class="mega-col-item"><span class="mega-dash"></span> EMAIL MARKETING</li><li class="mega-col-item"><span class="mega-dash"></span> CONVERSION RATE OPTIMIZATION</li><li class="mega-col-item"><span class="mega-dash"></span> MARKETING FUNNELS</li></ul></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>(function(){var t=document.getElementById('services-trigger-btn'),p=document.getElementById('services-mega-panel');if(!t||!p)return;var h;function s(){clearTimeout(h);p.style.display='block';p.style.animation='none';p.offsetHeight;p.style.animation='megaFadeIn 0.2s ease forwards';t.classList.add('active');}function d(){h=setTimeout(function(){p.style.display='none';t.classList.remove('active');},180);}t.addEventListener('mouseenter',s);t.addEventListener('mouseleave',d);p.addEventListener('mouseenter',s);p.addEventListener('mouseleave',d);})();</script>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden bg-[#0a0a0a] z-10">
+        
+        <!-- Animated Background Mesh/Orb (exactly like Services) -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <!-- Pulsing Red Core -->
+            <div class="absolute top-[10%] left-[20%] w-[600px] h-[600px] bg-kinetic-red rounded-full mix-blend-screen filter blur-[150px] opacity-20 animate-[pulse_4s_ease-in-out_infinite]"></div>
+            <!-- Rotating Dark Core -->
+            <div class="absolute bottom-[0%] right-[10%] w-[500px] h-[500px] bg-[#500000] rounded-full mix-blend-screen filter blur-[120px] opacity-30 animate-[spin_10s_linear_infinite]"></div>
+            <!-- Grid overlay -->
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)]" style="background-size: 50px 50px;"></div>
+            <!-- Scanline -->
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent h-[200%] animate-[scan_6s_linear_infinite]"></div>
+        </div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 flex flex-col justify-center">
+            
+            <!-- Breadcrumb -->
+            <div class="font-display text-[14px] font-medium text-[#666] mb-12 flex items-center gap-2">
+                <a href="/" class="hover:text-white transition-colors">Home</a> 
+                <span>/</span> 
+                <span class="text-white">Contact</span>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
+                <!-- Left Content -->
+                <div class="flex-1 lg:w-1/2">
+                    <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 mb-8">
+                        <div class="w-2 h-2 rounded-full bg-kinetic-red shadow-[0_0_8px_rgba(232,40,43,0.8)]"></div>
+                        <span class="font-mono text-[10px] text-white/70 tracking-[0.2em] font-bold uppercase">LET'S TALK</span>
+                    </div>
+                    
+                    <h1 class="font-display font-bold text-[40px] md:text-[50px] lg:text-[60px] text-white leading-[1.05] tracking-tight mb-8">
+                        Tell us what you<br/>
+                        want to scale.
+                    </h1>
+                    
+                    <p class="font-display text-[17px] text-[#999] leading-[1.6] max-w-xl mb-12 font-medium">
+                        This isn't an automated intake form. A founder reads every inbound, replies inside 4 business hours, and either books a call &mdash; or tells you honestly we're not the right fit. No sequences, no SDR follow-ups, no noise.
+                    </p>
+                    
+                    <div class="flex flex-wrap items-center gap-6">
+                        <a href="#intake" class="bg-kinetic-red text-white px-8 py-4 rounded-full font-display font-bold text-[16px] hover:bg-[#d42023] transition-colors shadow-[0_0_30px_rgba(232,40,43,0.3)] flex items-center gap-3 group">
+                            Jump to the form
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                        </a>
+                        <a href="/case-studies/" class="text-white/60 hover:text-white font-display font-medium text-[16px] flex items-center gap-2 transition-colors group">
+                            See case studies
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content (Intake Box) -->
+                <div class="flex-1 lg:w-1/2 w-full mt-12 lg:mt-0 relative" id="intake">
+                    <!-- Red Circular button on bottom right matching the screenshot slightly -->
+                    <div class="absolute -bottom-6 -right-6 w-16 h-16 bg-kinetic-red rounded-full flex items-center justify-center text-white shadow-[0_0_30px_rgba(232,40,43,0.4)] z-20 hover:scale-105 transition-transform cursor-pointer">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                    </div>
+
+                    <div class="bg-[#0e0e0e] border border-white/5 rounded-2xl p-8 md:p-12 relative shadow-[0_0_50px_rgba(0,0,0,0.5)] z-10">
+                        <div class="flex justify-between items-center mb-10">
+                            <div class="font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase flex items-center gap-4">
+                                <div class="w-6 h-[1px] bg-kinetic-red"></div> INTAKE
+                            </div>
+                            <div class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase flex items-center gap-2">
+                                <div class="w-1.5 h-1.5 rounded-full bg-kinetic-red shadow-[0_0_8px_rgba(232,40,43,0.8)]"></div> LIVE
+                            </div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Row 1 -->
+                            <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                                <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">RESPONSE</span>
+                                <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">&lt; 4 HRS</span>
+                            </div>
+                            <!-- Row 2 -->
+                            <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                                <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">CHANNELS</span>
+                                <span class="font-mono text-[10px] text-white tracking-[0.2em] font-bold uppercase">CALL &bull; WA &bull; EMAIL</span>
+                            </div>
+                            <!-- Row 3 -->
+                            <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                                <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">HQ</span>
+                                <span class="font-mono text-[10px] text-white tracking-[0.2em] font-bold uppercase">GULBERG, LAHORE, PAKISTAN</span>
+                            </div>
+                            <!-- Row 4 -->
+                            <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                                <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">TIMEZONE</span>
+                                <span class="font-mono text-[10px] text-white tracking-[0.2em] font-bold uppercase">PKT (GMT+5)</span>
+                            </div>
+                            <!-- Row 5 -->
+                            <div class="flex justify-between items-center border-b border-white/5 pb-6">
+                                <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">INTAKE</span>
+                                <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">OPEN</span>
+                            </div>
+                        </div>
+
+                        <a href="#" class="mt-8 font-mono text-[10px] text-[#888] hover:text-white transition-colors tracking-[0.2em] font-bold uppercase flex justify-between items-center w-full group">
+                            <span>JUMP TO THE FORM</span>
+                            <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Combined Form & Direct Line Section -->
+    <section class="relative bg-deep-obsidian py-32 overflow-hidden z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+            
+            <!-- Left Column: The Form (Col span 7) -->
+            <div class="lg:col-span-7">
+                <!-- Header -->
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-[1px] bg-kinetic-red"></div>
+                    <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 01. START A PROJECT</span>
+                </div>
+                
+                <h2 class="font-display font-bold text-[40px] md:text-[55px] text-white leading-[1.05] tracking-tight mb-6">
+                    Tell us the shape of the<br/>problem.
+                </h2>
+                
+                <p class="font-display text-[16px] text-[#999] leading-[1.7] max-w-xl mb-12 font-medium">
+                    Six fields, under two minutes. Share the revenue goal you're chasing and what's blocking it &mdash; we'll come back with either a strategy call or a clear referral.
+                </p>
+                
+                <!-- Form Box -->
+                <div class="bg-[#0e0e0e] border border-white/5 rounded-2xl p-8 md:p-10 shadow-[0_0_50px_rgba(0,0,0,0.5)]">
+                    <!-- Form Inner Header -->
+                    <div class="flex justify-between items-center mb-10 pb-6 border-b border-white/5">
+                        <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// START A PROJECT</span>
+                        <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">~4 HR RESPONSE</span>
+                    </div>
+                    
+                    <!-- Form Fields -->
+                    <form class="space-y-8">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Full Name -->
+                            <div>
+                                <label class="block font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase mb-3">FULL NAME</label>
+                                <input type="text" placeholder="e.g. Ahmed Ali" class="w-full bg-[#141414] border border-white/5 rounded-md px-5 py-4 text-[14px] text-white font-medium placeholder-[#555] focus:outline-none focus:border-kinetic-red focus:ring-1 focus:ring-kinetic-red transition-all">
+                            </div>
+                            <!-- Email -->
+                            <div>
+                                <label class="block font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase mb-3">EMAIL</label>
+                                <input type="email" placeholder="you@company.com" class="w-full bg-[#141414] border border-white/5 rounded-md px-5 py-4 text-[14px] text-white font-medium placeholder-[#555] focus:outline-none focus:border-kinetic-red focus:ring-1 focus:ring-kinetic-red transition-all">
+                            </div>
+                            <!-- Phone -->
+                            <div>
+                                <label class="block font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase mb-3">PHONE</label>
+                                <input type="tel" placeholder="+92 300 0000000" class="w-full bg-[#141414] border border-white/5 rounded-md px-5 py-4 text-[14px] text-white font-medium placeholder-[#555] focus:outline-none focus:border-kinetic-red focus:ring-1 focus:ring-kinetic-red transition-all">
+                            </div>
+                            <!-- Company -->
+                            <div>
+                                <label class="block font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase mb-3">COMPANY</label>
+                                <input type="text" placeholder="Your brand or business" class="w-full bg-[#141414] border border-white/5 rounded-md px-5 py-4 text-[14px] text-white font-medium placeholder-[#555] focus:outline-none focus:border-kinetic-red focus:ring-1 focus:ring-kinetic-red transition-all">
+                            </div>
+                        </div>
+                        
+                        <!-- Service Interested In -->
+                        <div>
+                            <label class="block font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase mb-3">SERVICE INTERESTED IN</label>
+                            <select class="w-full bg-[#141414] border border-white/5 rounded-md px-5 py-4 text-[14px] text-white font-medium focus:outline-none focus:border-kinetic-red focus:ring-1 focus:ring-kinetic-red transition-all appearance-none">
+                                <option>AI Automation</option>
+                                <option>Web Development</option>
+                                <option>Digital Marketing</option>
+                                <option>App Development</option>
+                                <option>SEO Services</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Textarea -->
+                        <div>
+                            <label class="block font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase mb-3">WHAT ARE YOU TRYING TO SCALE? (OPTIONAL)</label>
+                            <textarea rows="4" placeholder="Revenue goal, what you have tried, what blocking you right now." class="w-full bg-[#141414] border border-white/5 rounded-md px-5 py-4 text-[14px] text-white font-medium placeholder-[#555] focus:outline-none focus:border-kinetic-red focus:ring-1 focus:ring-kinetic-red transition-all resize-none"></textarea>
+                        </div>
+                        
+                        <!-- Submit Area -->
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-6 pt-6 border-t border-white/5">
+                            <span class="font-mono text-[10px] text-[#666] tracking-[0.1em] font-bold uppercase text-center md:text-left leading-relaxed">
+                                WE NEVER SPAM. YOUR DETAILS REACH THE FOUNDER DIRECTLY.
+                            </span>
+                            <button type="submit" class="bg-kinetic-red text-white px-8 py-4 rounded-md font-display font-bold text-[14px] hover:bg-[#d42023] transition-colors shadow-[0_0_20px_rgba(232,40,43,0.3)] flex items-center gap-2 group whitespace-nowrap">
+                                Send it 
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Privacy Disclaimer -->
+                <p class="font-mono text-[9px] text-[#555] tracking-[0.1em] font-bold uppercase mt-8 leading-relaxed max-w-xl">
+                    BY SUBMITTING, YOU AGREE TO OUR <a href="#" class="text-white hover:text-kinetic-red transition-colors underline decoration-white/20 underline-offset-4">PRIVACY POLICY</a>. WE NEVER SHARE YOUR DETAILS WITH THIRD PARTIES.
+                </p>
+            </div>
+            
+            
+            <!-- Right Column: Direct Line (Col span 5) -->
+            <div class="lg:col-span-5">
+                <!-- Header -->
+                <div class="flex items-center gap-4 mb-6">
+                    <div class="w-12 h-[1px] bg-kinetic-red"></div>
+                    <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 02. DIRECT LINE</span>
+                </div>
+                
+                <h3 class="font-display font-bold text-[30px] md:text-[35px] text-white leading-[1.1] tracking-tight mb-4">
+                    Prefer not to fill a form?
+                </h3>
+                
+                <p class="font-display text-[15px] text-[#999] leading-[1.6] mb-10 font-medium">
+                    Pick the channel that suits you. All three reach a human on the Elevix team &mdash; not a ticketing queue.
+                </p>
+                
+                <div class="space-y-4">
+                    <!-- WhatsApp Card -->
+                    <div class="bg-[#0e0e0e] border border-white/5 rounded-xl p-6 hover:border-white/20 transition-all cursor-pointer group relative">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                                <span class="font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase">WHATSAPP</span>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" class="group-hover:stroke-white transition-colors"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                        </div>
+                        <h4 class="font-display font-bold text-[22px] text-white mb-2 tracking-tight">+92 300 000</h4>
+                        <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">FASTEST - REPLIES WITHIN THE HOUR</span>
+                    </div>
+                    
+                    <!-- Call Card -->
+                    <div class="bg-[#0e0e0e] border border-white/5 rounded-xl p-6 hover:border-white/20 transition-all cursor-pointer group relative">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                                <span class="font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase">CALL</span>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" class="group-hover:stroke-white transition-colors"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                        </div>
+                        <h4 class="font-display font-bold text-[22px] text-white mb-2 tracking-tight">+92 300 000</h4>
+                        <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">MON-SAT &bull; 09:30-18:00 PKT</span>
+                    </div>
+                    
+                    <!-- Email Card -->
+                    <div class="bg-[#0e0e0e] border border-white/5 rounded-xl p-6 hover:border-white/20 transition-all cursor-pointer group relative">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-3">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M2 4l10 8 10-8"></path></svg>
+                                <span class="font-mono text-[10px] text-[#666] tracking-[0.2em] font-bold uppercase">EMAIL</span>
+                            </div>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2" class="group-hover:stroke-white transition-colors"><path d="M7 17l9.2-9.2M17 17V7H7"/></svg>
+                        </div>
+                        <h4 class="font-display font-bold text-[22px] text-white mb-2 tracking-tight">info@elevix.com</h4>
+                        <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">FOUNDER-READ &bull; ~4 HR REPLY</span>
+                    </div>
+                    
+                    <!-- Testimonial -->
+                    <div class="bg-[#0e0e0e] border border-white/5 rounded-xl p-8 mt-8">
+                        <div class="flex justify-between items-start mb-6">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-full bg-[#1a1a1a] border border-white/10 overflow-hidden flex items-center justify-center">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                                </div>
+                                <div>
+                                    <h5 class="font-display font-bold text-white text-[15px]">Safwan Rasheed</h5>
+                                    <span class="font-mono text-[9px] text-[#666] tracking-[0.1em] font-bold uppercase">HEAD OF OPERATIONS &bull; PAKISTAN</span>
+                                </div>
+                            </div>
+                            <!-- 5 Stars -->
+                            <div class="flex gap-1">
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                            </div>
+                        </div>
+                        <p class="font-display text-[14px] text-[#ccc] leading-[1.6] font-medium mb-6">
+                            "We got Elevix on board and they've easily been the best AI automation agency in Pakistan for us. They set up our complete digital sales system and we've been hitting an incredible ROI. The Return On Investment was way beyond what we expected. If you want an agency that actually gets you results, just go with Elevix. Highly recommended!"
+                        </p>
+                        <div class="inline-block border border-kinetic-red/30 rounded-full px-3 py-1">
+                            <span class="font-mono text-[9px] text-kinetic-red tracking-[0.2em] font-bold uppercase">20X ROAS</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+
+    <!-- What Happens Next Section -->
+    <section class="relative bg-deep-obsidian py-24 overflow-hidden z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+            <!-- Header -->
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-[1px] bg-kinetic-red"></div>
+                <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 03. WHAT HAPPENS NEXT</span>
+            </div>
+            
+            <h2 class="font-display font-bold text-[45px] md:text-[60px] text-white leading-[1.05] tracking-tight mb-6">
+                After you hit send.
+            </h2>
+            
+            <p class="font-display text-[16px] text-[#999] leading-[1.7] max-w-2xl mb-16 font-medium">
+                Four steps between your inbound and a signed plan. No black box. No "we'll be in touch" and silence.
+            </p>
+            
+            <!-- 4 Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Card 1 -->
+                <div class="bg-[#0a0a0a] border border-white/5 rounded-xl p-8 hover:border-kinetic-red/50 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(232,40,43,0.1)] transition-all duration-300 group">
+                    <div class="flex justify-between items-center mb-8 border-b border-white/5 pb-4">
+                        <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 01</span>
+                        <div class="w-4 h-4 rounded-full border border-kinetic-red flex items-center justify-center">
+                            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+                    <span class="font-mono text-[9px] text-[#666] tracking-[0.1em] font-bold uppercase mb-4 block">WITHIN MINUTES</span>
+                    <h4 class="font-display font-bold text-[22px] text-white leading-tight mb-4 group-hover:text-kinetic-red transition-colors">Founder reads the inbound</h4>
+                    <p class="font-display text-[14px] text-[#888] leading-relaxed">
+                        Akbar or someone on the leadership bench reads it personally. No SDR, no ticket queue, no auto-router.
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-[#0a0a0a] border border-white/5 rounded-xl p-8 hover:border-kinetic-red/50 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(232,40,43,0.1)] transition-all duration-300 group">
+                    <div class="flex justify-between items-center mb-8 border-b border-white/5 pb-4">
+                        <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 02</span>
+                        <div class="w-4 h-4 rounded-full border border-kinetic-red flex items-center justify-center">
+                            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+                    <span class="font-mono text-[9px] text-[#666] tracking-[0.1em] font-bold uppercase mb-4 block">< 4 BUSINESS HOURS</span>
+                    <h4 class="font-display font-bold text-[22px] text-white leading-tight mb-4 group-hover:text-kinetic-red transition-colors">We reply</h4>
+                    <p class="font-display text-[14px] text-[#888] leading-relaxed">
+                        Either a direct email with sharpened questions, or a booking link for a 30-min call. If we're not the right fit we tell you honestly.
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="bg-[#0a0a0a] border border-white/5 rounded-xl p-8 hover:border-kinetic-red/50 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(232,40,43,0.1)] transition-all duration-300 group">
+                    <div class="flex justify-between items-center mb-8 border-b border-white/5 pb-4">
+                        <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 03</span>
+                        <div class="w-4 h-4 rounded-full border border-kinetic-red flex items-center justify-center">
+                            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+                    <span class="font-mono text-[9px] text-[#666] tracking-[0.1em] font-bold uppercase mb-4 block">DAY 1-3</span>
+                    <h4 class="font-display font-bold text-[22px] text-white leading-tight mb-4 group-hover:text-kinetic-red transition-colors">Strategy call</h4>
+                    <p class="font-display text-[14px] text-[#888] leading-relaxed">
+                        Half an hour, honest. We pull context on your funnel, your numbers, your constraints. You walk out with at least one tactical unlock even if we never work together.
+                    </p>
+                </div>
+                
+                <!-- Card 4 -->
+                <div class="bg-[#0a0a0a] border border-white/5 rounded-xl p-8 hover:border-kinetic-red/50 hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(232,40,43,0.1)] transition-all duration-300 group">
+                    <div class="flex justify-between items-center mb-8 border-b border-white/5 pb-4">
+                        <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 04</span>
+                        <div class="w-4 h-4 rounded-full border border-kinetic-red flex items-center justify-center">
+                            <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                    </div>
+                    <span class="font-mono text-[9px] text-[#666] tracking-[0.1em] font-bold uppercase mb-4 block">DAY 3-7</span>
+                    <h4 class="font-display font-bold text-[22px] text-white leading-tight mb-4 group-hover:text-kinetic-red transition-colors">Plan in writing</h4>
+                    <p class="font-display text-[14px] text-[#888] leading-relaxed">
+                        If there's a fit, you get a scoped proposal &mdash; deliverables, timelines, pricing, and exit terms. Signed, starts the next week.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- By The Numbers Section -->
+    <section class="relative bg-deep-obsidian pt-12 pb-32 overflow-hidden z-10 border-t border-white/5">
+        <style>
+            @keyframes marqueeLoop {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+            }
+            .animate-marquee {
+                display: flex;
+                width: max-content;
+                animation: marqueeLoop 30s linear infinite;
+            }
+        </style>
+        
+        <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
+            <!-- Header -->
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-[1px] bg-kinetic-red"></div>
+                <span class="font-mono text-[10px] text-kinetic-red tracking-[0.2em] font-bold uppercase">// 04. BY THE NUMBERS</span>
+            </div>
+            
+            <!-- Numbers Box -->
+            <div class="bg-[#080808] border border-white/5 rounded-2xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/5 mb-24 shadow-[0_0_40px_rgba(0,0,0,0.4)]">
+                
+                <!-- Stat 1 -->
+                <div class="p-10 flex flex-col justify-center">
+                    <h3 class="font-display font-bold text-[50px] md:text-[60px] text-white tracking-tight mb-2">14.5x</h3>
+                    <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">ROAS &bull; EME EDUCATION</span>
+                </div>
+                
+                <!-- Stat 2 -->
+                <div class="p-10 flex flex-col justify-center">
+                    <h3 class="font-display font-bold text-[50px] md:text-[60px] text-white tracking-tight mb-2">21x</h3>
+                    <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">ROAS &bull; GULBERG</span>
+                </div>
+                
+                <!-- Stat 3 -->
+                <div class="p-10 flex flex-col justify-center">
+                    <h3 class="font-display font-bold text-[50px] md:text-[60px] text-white tracking-tight mb-2">150M+</h3>
+                    <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">ATTRIBUTED REVENUE PKR</span>
+                </div>
+                
+                <!-- Stat 4 -->
+                <div class="p-10 flex flex-col justify-center">
+                    <h3 class="font-display font-bold text-[50px] md:text-[60px] text-white tracking-tight mb-2">30+</h3>
+                    <span class="font-mono text-[10px] text-[#555] tracking-[0.2em] font-bold uppercase">AI AGENTS IN THE STACK</span>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Scrolling Brands Marquee -->
+        <div class="w-full overflow-hidden border-y border-white/5 py-10 bg-[#050505]">
+            <div class="animate-marquee gap-16 md:gap-32 px-8 flex items-center">
+                <!-- Group 1 -->
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">NETSOL</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">ARBISOFT</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">ZAMEEN</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">SYSTEMS LTD</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">TECHLOGIX</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">DEVINC</span>
+                
+                <!-- Group 2 (Duplicate for seamless loop) -->
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">NETSOL</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">ARBISOFT</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">ZAMEEN</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">SYSTEMS LTD</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">TECHLOGIX</span>
+                <span class="font-display text-[40px] font-bold text-white/10 uppercase tracking-tighter hover:text-kinetic-red hover:opacity-100 transition-all cursor-default">DEVINC</span>
+            </div>
+        </div>
+    </section>
+
+<!-- Footer -->
+    <footer id="footer" class="bg-[#050505] relative z-10 border-t border-white/10">
+        <!-- Top Info Row -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-white/10">
+            <!-- HQ -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col items-start justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <span class="font-mono text-[10px] text-white/50 tracking-[0.2em] uppercase font-bold">HQ</span>
+                </div>
+                <p class="font-display text-white text-[16px] leading-relaxed font-medium">
+                    Lahore, Pakistan
+                </p>
+            </div>
+            
+            <!-- CALL -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col items-start justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <span class="font-mono text-[10px] text-white/50 tracking-[0.2em] uppercase font-bold">CALL</span>
+                </div>
+                <p class="font-display text-white text-[16px] leading-relaxed font-bold">
+                    +92 300 000
+                </p>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="p-8 md:p-12 flex flex-col items-start justify-center">
+                <div class="flex items-center gap-3 mb-4">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E8282B" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <span class="font-mono text-[10px] text-white/50 tracking-[0.2em] uppercase font-bold">EMAIL</span>
+                </div>
+                <p class="font-display text-white text-[16px] leading-relaxed font-medium">
+                    info@elevix.com
+                </p>
+            </div>
+        </div>
+
+        <!-- Services Header -->
+        <div class="px-8 md:px-12 py-6 border-b border-white/10 flex justify-between items-center bg-[#080808]">
+            <span class="font-mono text-[10px] text-white/40 tracking-[0.3em] uppercase font-bold">SERVICES / 6 PILLARS / 36 CAPABILITIES</span>
+            <a href="#" class="font-mono text-[10px] text-white hover:text-kinetic-red transition-colors tracking-[0.2em] uppercase font-bold flex items-center gap-2">VIEW ALL ↗</a>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-white/10">
+            <!-- 01 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/web-development/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>01 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">WEB DEVELOPMENT</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> NEXT.JS DEVELOPMENT</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> WORDPRESS WEBSITES</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> E-COMMERCE WEBSITES</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> LANDING PAGES</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> MAINTENANCE & SUPPORT</li>
+                </ul>
+            </div>
+            
+            <!-- 02 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/app-development/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>02 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">APP DEVELOPMENT</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> NATIVE IOS & ANDROID</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> REACT NATIVE APPS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> FLUTTER DEVELOPMENT</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> UI/UX APP DESIGN</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SCALABLE ARCHITECTURE</li>
+                </ul>
+            </div>
+
+            <!-- 03 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 border-white/10 md:border-transparent group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/ai-automation/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>03 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">AI AUTOMATION</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI VOICE AGENTS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> WHATSAPP AUTOMATION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI WEBSITE CHATBOTS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> CRM & LEAD AUTOMATION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> CUSTOM N8N WORKFLOWS</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 border-b border-white/10">
+            <!-- 04 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/design-creative/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>04 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">DESIGN & CREATIVES</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> BRANDING & IDENTITY</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> GRAPHIC DESIGN</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> MOTION GRAPHICS</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI VIDEO PRODUCTION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> PRINT & PACKAGING</li>
+                </ul>
+            </div>
+            
+            <!-- 05 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/seo-services/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>05 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">SEO SERVICES</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SEO STRATEGY & ROADMAP</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SEO AUDIT & GROWTH PLAN</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> LOCAL SEO</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> TECHNICAL SEO</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> AI SEARCH OPTIMIZATION</li>
+                </ul>
+            </div>
+
+            <!-- 06 -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 border-white/10 md:border-transparent group hover:border-kinetic-red/50 hover:bg-[#080808] hover:shadow-[0_0_40px_rgba(232,40,43,0.15)] transition-all duration-700 relative h-full flex flex-col overflow-hidden hover:-translate-y-2 cursor-pointer" onclick="window.location.href='/digital-marketing/'">
+                <div class="absolute inset-0 bg-gradient-to-br from-kinetic-red/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kinetic-red/20 blur-[50px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                <div class="flex justify-between items-start mb-10 font-mono text-[10px] text-white/30 tracking-[0.2em] font-bold relative z-10">
+                    <span>06 / 06</span>
+                    <span class="group-hover:text-kinetic-red group-hover:translate-x-1 group-hover:-translate-y-1 transform transition-all duration-300">↗</span>
+                </div>
+                <h3 class="font-display text-[22px] font-bold text-white mb-10 uppercase tracking-wide relative z-10 group-hover:text-kinetic-red transition-colors duration-500 group-hover:drop-shadow-[0_0_10px_rgba(232,40,43,0.8)]">DIGITAL MARKETING</h3>
+                <ul class="space-y-5 font-mono text-[11px] text-white/50 tracking-[0.1em] uppercase mt-auto relative z-10">
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> PERFORMANCE MARKETING</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> SOCIAL MEDIA MANAGEMENT</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> EMAIL MARKETING</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> CONVERSION RATE OPTIMIZATION</li>
+                    <li class="flex items-center gap-4 hover:text-white transition-colors cursor-pointer"><span class="w-4 h-[1px] bg-white/20 group-hover:bg-kinetic-red/50 transition-colors"></span> MARKETING FUNNELS</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Bottom Links -->
+        <div class="grid grid-cols-1 md:grid-cols-3">
+            <!-- COMPANY -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col">
+                <span class="font-mono text-[10px] text-white/40 tracking-[0.2em] font-bold uppercase mb-10 block">COMPANY</span>
+                <div class="grid grid-cols-2 gap-y-8 mt-auto">
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">OUR STORY</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">CASE STUDIES</a>
+                    <a href="/careers/" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">CAREERS</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">CONTACT</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">BLOGS</a>
+                </div>
+            </div>
+
+            <!-- LEGAL -->
+            <div class="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10 flex flex-col">
+                <span class="font-mono text-[10px] text-white/40 tracking-[0.2em] font-bold uppercase mb-10 block">LEGAL</span>
+                <div class="flex flex-col gap-y-8 mt-auto">
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">PRIVACY POLICY</a>
+                    <a href="#" class="font-display text-[14px] font-bold text-white hover:text-kinetic-red transition-colors uppercase">TERMS OF SERVICE</a>
+                </div>
+            </div>
+
+            <!-- SOCIAL -->
+            <div class="p-8 md:p-12 flex flex-col">
+                <span class="font-mono text-[10px] text-white/40 tracking-[0.2em] font-bold uppercase mb-10 block">SOCIAL</span>
+                <div class="flex flex-wrap gap-4 mt-auto">
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">f</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">in</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">yt</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">x</a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center border border-white/10 rounded hover:border-kinetic-red hover:bg-kinetic-red hover:text-white transition-all text-white/60 font-bold uppercase text-[12px]">be</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6D Scanline Massive Footer Logotype -->
+        <div class="w-full relative overflow-hidden bg-black flex flex-col items-center justify-center pt-24 pb-12">
+            <!-- 6D Grid & Scanline Background -->
+            <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)]" style="background-size: 50px 50px;"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-kinetic-red/10 to-transparent h-[100%] animate-[scan_4s_linear_infinite] pointer-events-none"></div>
+            
+            <!-- Massive Text -->
+            <h1 class="relative z-10 w-full text-center px-4 font-display font-black leading-[0.8] tracking-tighter text-transparent opacity-90 transition-all duration-700 hover:opacity-100 hover:scale-105" style="-webkit-text-stroke: 2px rgba(255,255,255,0.9); font-size: clamp(4rem, 15vw, 15vw); background: linear-gradient(180deg, #ffffff 0%, #333333 100%); -webkit-background-clip: text;">
+                ELEVIX<br/>DIGITAL
+            </h1>
+        </div>
+    </footer>
+
+    <!-- Custom Scripts -->
+    <script src="<?php echo get_template_directory_uri(); ?>/assets/js/services.js"></script>
+    <!-- Floating Chat Button -->
+    <div class="fixed bottom-6 right-6 w-14 h-14 bg-kinetic-red rounded-full flex items-center justify-center cursor-pointer z-[100] shadow-[0_0_20px_rgba(232,40,43,0.4)] hover:scale-110 transition-transform">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+    </div>
+
+</body>
+</html>
